@@ -174,23 +174,23 @@ main > ol[start]:has(+ ul .read-status-control[data-status="read"]) > li > stron
 </label>
 </div>
 <div class="control-meta">
-<div class="read-stats" id="read-stats">Прочитано: 0 из 447</div>
+<div class="read-stats" id="read-stats">Прочитано: 0 из 571</div>
 </div>
 </div>
 <p class="empty-state" id="empty-state">Нет статей для выбранных фильтров.</p>
 <h2>Сводка по категориям</h2>
 <table><thead><tr><th>Категория</th><th>Количество</th></tr></thead><tbody>
-<tr><td><a href="#category-semantic-ids">Semantic IDs, tokenization и indexing</a></td><td>132</td></tr>
-<tr><td><a href="#category-generative-retrieval">Generative retrieval и generative recommendation</a></td><td>88</td></tr>
-<tr><td><a href="#category-llm-agents">LLM, агенты и языковые профили в рекомендациях</a></td><td>66</td></tr>
-<tr><td><a href="#category-sequential">Sequential/session recommendation и long историей пользователя</a></td><td>35</td></tr>
-<tr><td><a href="#category-multimodal">Multimodal, content-aware и cold-start recommendation</a></td><td>25</td></tr>
-<tr><td><a href="#category-graph">Graph, knowledge-aware, cross-domain и multi-behavior recommendation</a></td><td>15</td></tr>
-<tr><td><a href="#category-ranking">Ranking, alignment, decoding, CTR, ads и industrial infrastructure</a></td><td>49</td></tr>
-<tr><td><a href="#category-fairness">Fairness, privacy, robustness, debiasing и evaluation</a></td><td>20</td></tr>
-<tr><td><a href="#category-foundations">Обзоры и базовые работы</a></td><td>16</td></tr>
+<tr><td><a href="#category-semantic-ids">Semantic IDs, tokenization и indexing</a></td><td>156</td></tr>
+<tr><td><a href="#category-generative-retrieval">Generative retrieval и generative recommendation</a></td><td>130</td></tr>
+<tr><td><a href="#category-llm-agents">LLM, агенты и языковые профили в рекомендациях</a></td><td>79</td></tr>
+<tr><td><a href="#category-sequential">Sequential/session recommendation и long историей пользователя</a></td><td>41</td></tr>
+<tr><td><a href="#category-multimodal">Multimodal, content-aware и cold-start recommendation</a></td><td>30</td></tr>
+<tr><td><a href="#category-graph">Graph, knowledge-aware, cross-domain и multi-behavior recommendation</a></td><td>18</td></tr>
+<tr><td><a href="#category-ranking">Ranking, alignment, decoding, CTR, ads и industrial infrastructure</a></td><td>62</td></tr>
+<tr><td><a href="#category-fairness">Fairness, privacy, robustness, debiasing и evaluation</a></td><td>25</td></tr>
+<tr><td><a href="#category-foundations">Обзоры и базовые работы</a></td><td>30</td></tr>
 </tbody></table>
-<h2 id="category-semantic-ids">Semantic IDs, tokenization и indexing (132)</h2>
+<h2 id="category-semantic-ids">Semantic IDs, tokenization и indexing (156)</h2>
 <ol id="paper-generative_recommendation_with_semantic_ids_a_practitioner_s_summary" start="1"><li><strong><a href="https://arxiv.org/abs/2507.22224">Generative Recommendation with Semantic IDs: A Practitioner's Handbook</a></strong></li></ol>
 <ul>
 <li><strong>Дата публикации:</strong> 2025-11-10</li>
@@ -1287,11 +1287,227 @@ main > ol[start]:has(+ ul .read-status-control[data-status="read"]) > li > stron
 <li><strong>Дата публикации:</strong> 2026-09-08</li>
 <li><strong>Дата добавления:</strong> 2026-09-16</li>
 <li><strong>Аффилиации:</strong> Cornell Tech, Cornell University; <span class="industry">PayPal</span></li>
-<li><strong>Теги:</strong> <span class="badge">semantic IDs</span> <span class="badge">bottom-up clustering</span> <span class="badge">generative retrieval</span> <span class="badge">item tokenization</span> <span class="badge new-paper">Новое</span></li>
+<li><strong>Теги:</strong> <span class="badge">semantic IDs</span> <span class="badge">bottom-up clustering</span> <span class="badge">generative retrieval</span> <span class="badge">item tokenization</span></li>
 <li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.08310">открыть статью</a></li>
 <li><strong>Выжимка:</strong><div class="takeaway"><div>Главная идея: строить SID снизу вверх. MiniBatchKMeans на замороженных text embeddings делит items на мелкие листья, внутри листа item получает порядковый последний codeword, затем взвешенные центроиды листьев рекурсивно сливаются в более грубые уровни.</div><div>Уникальность SID гарантируется конструкцией без dedup-токена; новые items получают SID по ближайшим соседям без перестройки иерархии, но cold-start сценарий не измерен.</div><div>Evidence: против tuned RQ-VAE (3×256 + dedup) silhouette выше на всех трёх датасетах; Recall@10 0.036 vs 0.020 на custom-каталоге PayPal из 5.8M items и 0.0567 vs 0.0509 на Beauty, но на Sports паритет (0.0327 vs 0.0328).</div><div>Итог: практичный collision-free baseline для больших каталогов, но кластерные метрики сравнивают почти синглтоны RQ-VAE с листьями на тысячи items, RK-Means baseline отсутствует, а NDCG на custom dataset не сходится с протоколом.</div></div></li>
 </ul>
-<h2 id="category-generative-retrieval">Generative retrieval и generative recommendation (88)</h2>
+<ol id="paper-arxiv-2609-24430" start="133"><li><strong><a href="https://arxiv.org/abs/2609.24430">What Makes a Good Semantic ID for Generative Recommendation? A Reproducibility Study</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-21</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Shandong University; University of Glasgow; Leiden University</li>
+<li><strong>Теги:</strong> <span class="badge">tokenizer comparison</span> <span class="badge">codebook utilization</span> <span class="badge">code length</span> <span class="badge">reproducibility</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.24430">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>В единой экспериментальной схеме сопоставлены 11 вариантов Semantic ID и отдельно проверены кодбук, длина кода, масштаб модели и сохранение локальной семантики. Универсального победителя нет: высокая утилизация кодбука полезна как диагностика, но не предсказывает качество, а увеличение модели или длины SID не гарантирует улучшения.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2609-28972" start="134"><li><strong><a href="https://arxiv.org/abs/2609.28972">Cross-Country Code-Mixing for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-24</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Alibaba International Digital Commerce Group</span></li>
+<li><strong>Теги:</strong> <span class="badge">shared codebooks</span> <span class="badge">cross-market transfer</span> <span class="badge">sequence augmentation</span> <span class="badge">online evaluation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.28972">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>CMRec переносит знания между странами на уровне данных: строит общий семантический кодбук и синтезирует смешанные последовательности с ограничениями по контенту и динамическим признакам. Онлайн-тест на e-commerce-платформе показал рост рекламной выручки на 1,77% и заказов на 2,64%.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-01139" start="135"><li><strong><a href="https://arxiv.org/abs/2610.01139">Do Multilingual Encoders Produce Language-Consistent Semantic IDs?</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-01</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Amazon</span>; Rutgers University</li>
+<li><strong>Теги:</strong> <span class="badge">multilingual IDs</span> <span class="badge">cross-lingual consistency</span> <span class="badge">residual quantization</span> <span class="badge">product listings</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.01139">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>На англо-, испано- и японоязычных версиях карточек Amazon ESCI проверяется устойчивость semantic ID к переводу. Мультиязычный энкодер и сбалансированное обучение квантователя не гарантируют совпадение SID: для японского перевода первый код сохраняется лишь в 7,7% случаев при англоязычно-смещённом обучении.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-01533" start="136"><li><strong><a href="https://arxiv.org/abs/2610.01533">Neither Black nor White: Balancing Semantic and Collaborative Signals with Graph-Informed Semantic IDs (GrIS)</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-01</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Huawei Ireland Research Centre</span></li>
+<li><strong>Теги:</strong> <span class="badge">graph partitioning</span> <span class="badge">collaborative signals</span> <span class="badge">residual quantization</span> <span class="badge">semantic IDs</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.01533">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>GrIS переосмысляет построение semantic ID как рекурсивное разбиение графа, где вершины несут контент, а рёбра — коллаборативные связи. RQ-VAE и RQ-KMeans оказываются частными случаями без рёбер; две графовые реализации дают улучшения вплоть до 52% Hit@10 и позволяют независимо исследовать граф и алгоритм разбиения.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-07402" start="137"><li><strong><a href="https://arxiv.org/abs/2610.07402">Rethinking Semantic ID Construction for Generative Recommendation: SimHash with Parallel Decoding and Semantic Alignment</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-05</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of Illinois Chicago; <span class="industry">Amazon</span></li>
+<li><strong>Теги:</strong> <span class="badge">SimHash</span> <span class="badge">parallel decoding</span> <span class="badge">semantic alignment</span> <span class="badge">cold start</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.07402">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>FLASH показывает, что слабость SimHash в генеративных рекомендациях связана не только с токенизацией, но и с несовместимым авторегрессионным декодированием и потерями дискретизации. Параллельное предсказание кодов и явное семантическое выравнивание дают сильные результаты и cold-start обобщение без обучения токенизатора.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-08732" start="138"><li><strong><a href="https://arxiv.org/abs/2610.08732">A Systematic Study of Semantic ID Spaces for Generative Information Retrieval</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-06</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Artefact Research Center; LERIA, Angers University</li>
+<li><strong>Теги:</strong> <span class="badge">numeric DocIDs</span> <span class="badge">product quantization</span> <span class="badge">residual quantization</span> <span class="badge">intrinsic metrics</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.08732">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Систематическое исследование объединяет product quantization, residual quantization и гибриды в общем пространстве дизайна DocID. Предлагаются внутренние метрики качества идентификаторов без обучения retriever, а на MS MARCO 300K и NQ320K анализируются иерархичность, длина кодов, размеры словаря и связь структуры с качеством поиска.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-17467" start="139"><li><strong><a href="https://arxiv.org/abs/2610.17467">Computed, not Memorized: Bit-Factorized Identifiers for Efficient Generative Retrieval</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-12</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Leiden University; Shandong University; Radboud University</li>
+<li><strong>Теги:</strong> <span class="badge">bit factorization</span> <span class="badge">numeric DocIDs</span> <span class="badge">unseen documents</span> <span class="badge">zero-update indexing</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.17467">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Числовые DocID факторизуются на биты, смысл которых выводится из представлений языковой модели, а не только запоминается при индексации. Это позволяет оценивать новые документы без переобучения; на NQ320K и TriviaQA авторы сообщают выигрыш свыше 20 п.п. Hit@10 для невиданных документов и ускорение до семи раз.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-25093" start="140"><li><strong><a href="https://arxiv.org/abs/2610.25093">Structure-Aligned History Learning with Subspace-Structured Semantic IDs for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-18</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Chongqing University; China Telecom Artificial Intelligence Technology (Beijing) Co. Ltd; Institute of Automation, Chinese Academy of Sciences; University of Science and Technology Beijing; Unisound AI; Tianjin University; Minzu University of China; The Hong Kong Polytechnic University; независимый исследователь; Shandong Computer Science Center</li>
+<li><strong>Теги:</strong> <span class="badge">balanced quantization</span> <span class="badge">history reconstruction</span> <span class="badge">semantic subspaces</span> <span class="badge">curriculum learning</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.25093">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>SAHL связывает сбалансированную токенизацию с восстановлением истории на уровнях токена, семантического подпространства и объекта. Энтропийный отбор сложных переходов и curriculum постепенно переводят обучение к next-item prediction; на четырёх категориях Amazon прирост NDCG@10 относительно MHL составляет 2,7–6,0%.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-26105" start="141"><li><strong><a href="https://arxiv.org/abs/2610.26105">Don&#x27;t Rewrite the SID Map: Topology Preservation for Generative Retrieval in Dynamic E-Commerce Search</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-19</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Taobao &amp; Tmall Group of Alibaba</span>; Nankai University; University of Science and Technology of China</li>
+<li><strong>Теги:</strong> <span class="badge">SID drift</span> <span class="badge">index updates</span> <span class="badge">warm start</span> <span class="badge">production A/B</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.26105">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Исследование динамического e-commerce показывает, что переназначение SID разрушает уже выученные поисковые пути, а широкий beam маскирует ущерб. Авторы рекомендуют замораживать SID старых товаров, вставлять новые и делать warm-start модели; трёхнедельный тест TmallAPP дал GMV +1,16% и UCTCVR +0,29%.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-28568" start="142"><li><strong><a href="https://arxiv.org/abs/2610.28568">Evolving Semantic Indexes for Generative Retrieval</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-20</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Santa Clara University; <span class="industry">Coupang</span></li>
+<li><strong>Теги:</strong> <span class="badge">evolutionary search</span> <span class="badge">semantic indexing</span> <span class="badge">collision handling</span> <span class="badge">proxy evaluation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.28568">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>LLM направляет эволюционный поиск программ построения SID и обработки коллизий, используя маленький proxy-decoder для быстрой оценки. На NQ320K совместная оптимизация индекса повышает Recall@100 с 85,8% до 90,6%; авторы отдельно показывают, что переносимость proxy-оценок зависит от оптимизируемого компонента.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-32098" start="143"><li><strong><a href="https://arxiv.org/abs/2610.32098">From Item Scores to Semantic Tokens: Test-Time Collaborative Adaptation for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-23</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Shenzhen Technology University; McGill University; Shenzhen University</li>
+<li><strong>Теги:</strong> <span class="badge">beam search</span> <span class="badge">collaborative scores</span> <span class="badge">test-time adaptation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.32098">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>TCBSA добавляет коллаборативную информацию в beam search замороженного SID-генератора без переобучения. Оценки дискриминативного рекомендателя превращаются в потенциалы рёбер префиксного дерева до отсечения beams, а confidence gate ограничивает ненадёжные поправки; анализируются условия сохранения целевого пути.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-36937" start="144"><li><strong><a href="https://arxiv.org/abs/2610.36937">JevRec: Linguistic Encoding with Jev-like Decision Modeling for LLM-based Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-27</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Zhejiang University</li>
+<li><strong>Теги:</strong> <span class="badge">variable-length IDs</span> <span class="badge">item tokenization</span> <span class="badge">long-tail items</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.36937">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>JevRec делает длину semantic ID зависимой от частоты объекта: популярные объекты получают короткие префиксы, а длинный хвост сохраняет более подробные коды. Отдельные головы длины и содержания уменьшают конфликт оптимизации; на трёх датасетах сравниваются качество, скорость и согласованность градиентов.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-36763" start="145"><li><strong><a href="https://arxiv.org/abs/2610.36763">The Vocabulary Is Already Here: Adapting Pretrained Interpretable Features for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-27</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Central South University; The Hong Kong University of Science and Technology (Guangzhou); Hong Kong Polytechnic University; Queen Mary University of London; <span class="industry">Microsoft</span></li>
+<li><strong>Теги:</strong> <span class="badge">sparse autoencoders</span> <span class="badge">interpretable IDs</span> <span class="badge">vocabulary reuse</span> <span class="badge">feature attribution</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.36763">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>API использует уже обученные интерпретируемые признаки sparse autoencoder как переиспользуемый словарь semantic ID без дополнительного обучения vocabulary. Индексы и силы активаций сохраняют различия объектов, а адаптер учится предсказывать предпочтения; вклад аннотированных признаков позволяет объяснять различия retrieval-оценок.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-39470" start="146"><li><strong><a href="https://arxiv.org/abs/2610.39470">RoFiGR: Coarse Routing, Fine Refinement via Level-Adaptive Distillation in Multimodal Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-29</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Beijing University of Posts and Telecommunications; <span class="industry">Kuaishou Technology</span></li>
+<li><strong>Теги:</strong> <span class="badge">hierarchical IDs</span> <span class="badge">collaborative embeddings</span> <span class="badge">level-wise distillation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.39470">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>RoFiGR согласует ранние уровни SID с коллаборативными эмбеддингами и использует поуровневую дистилляцию от последовательного учителя. Фиксированный надзор сохраняет качество грубого маршрутизирования, а ограниченная адаптивная добавка распределяет остальной сигнал; на трёх категориях проверены улучшения ranking-метрик с многосидовой статистикой.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-02981" start="147"><li><strong><a href="https://arxiv.org/abs/2611.02981">Utility-Aware Generative Recommendation: Utility-Enriched Semantic Codes and Utility-Guided Decoding</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-02</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Kuaishou Technology</span></li>
+<li><strong>Теги:</strong> <span class="badge">utility-enriched codes</span> <span class="badge">multi-objective decoding</span> <span class="badge">beam search</span> <span class="badge">online deployment</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.02981">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>UAGR добавляет сигналы полезности в semantic codes без увеличения длины SID и учитывает прогнозы просмотров и других действий прямо в beam search. Метод полностью внедрён в Kuaishou; онлайн время просмотра видео выросло на 0,206%.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-04140" start="148"><li><strong><a href="https://arxiv.org/abs/2611.04140">IDs That Mean Something: A Hands-On Tutorial on Semantic IDs for Recommender Systems</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-03</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Huawei Ireland Research Center</span>; University College Dublin</li>
+<li><strong>Теги:</strong> <span class="badge">hands-on tutorial</span> <span class="badge">item tokenization</span> <span class="badge">cold start</span> <span class="badge">cross-domain transfer</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.04140">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Практический tutorial систематизирует переход от произвольных item ID к semantic ID, их применение в генеративных и дискриминативных рекомендациях. Включены построение и оценка идентификаторов, cold start, мультимодальность, междоменный перенос и открытые вопросы динамических SID.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-05799" start="149"><li><strong><a href="https://arxiv.org/abs/2611.05799">Item Representations Matter: Bridging Hard Semantic IDs and Soft Prototype Mixtures for Generative Retrieval</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-04</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Meta</span>; Texas A&amp;M University</li>
+<li><strong>Теги:</strong> <span class="badge">soft prototypes</span> <span class="badge">hard semantic ids</span> <span class="badge">flow retrieval</span> <span class="badge">representation comparison</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.05799">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>CAP-Mix представляет товар мягкой смесью общих прототипов и индивидуального вектора, избегая жёсткого квантования SID. На шести бенчмарках средний выигрыш над лучшими сравниваемыми базовыми методами — 6,9% по HR@5 и 13,6% по NDCG@5.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-07425" start="150"><li><strong><a href="https://arxiv.org/abs/2611.07425">BRIDGE: Bridging the Semantic Quantization Gap for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-05</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Kuaishou Technology</span></li>
+<li><strong>Теги:</strong> <span class="badge">quantization gap</span> <span class="badge">codebook centroids</span> <span class="badge">neighborhood distillation</span> <span class="badge">online evaluation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.07425">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>BRIDGE возвращает SID-декодеру информацию о центроидах кодбука и соседстве объектов через латентное рассуждение и EMA-дистилляцию. На трёх Amazon-бенчмарках средний прирост Recall@10 составляет 10,9%; онлайн eCPM вырос на 0,65%.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-07523" start="151"><li><strong><a href="https://arxiv.org/abs/2611.07523">OptST: Optimizing Semantic Tokenization for LLM-Enhanced Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-05</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Shenzhen Technology University; The Hong Kong Polytechnic University; McGill University; Shenzhen University</li>
+<li><strong>Теги:</strong> <span class="badge">profile tokenization</span> <span class="badge">task-aware quantization</span> <span class="badge">adaptive prefixes</span> <span class="badge">straight-through gradients</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.07523">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>OptST адаптирует семантический токенизатор LLM-профилей к рекомендательной задаче через ограниченную низкоранговую деформацию и straight-through-градиенты. Глубина используемого префикса зависит от взаимодействия; на четырёх датасетах получен лучший AUC среди сравниваемых методов.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-12180" start="152"><li><strong><a href="https://arxiv.org/abs/2611.12180">TS-GEAR: Taobao Shangou GEnerative Ad Retrieval</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-09</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Alibaba Group</span></li>
+<li><strong>Теги:</strong> <span class="badge">geographic prefixes</span> <span class="badge">ad retrieval</span> <span class="badge">delivery constraints</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.12180">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>TS-GEAR объединяет географические префиксы semantic IDs, внимание к текущим запросу и местоположению и групповую оптимизацию разнообразия. По данным авторов, модель с 0,1 млрд параметров обслуживает свыше 150 млн запросов в сутки в Taobao Shangou; онлайн-тесты дали рост рекламной выручки на 4,2%.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-14220" start="153"><li><strong><a href="https://arxiv.org/abs/2611.14220">SHARP: Semantic Hierarchical Agentic Reasoning for Next POI Prediction with Dynamic Memory</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-10</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of Electronic Science and Technology of China</li>
+<li><strong>Теги:</strong> <span class="badge">next POI</span> <span class="badge">RQ-VAE</span> <span class="badge">trajectory memory</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.14220">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>SHARP объединяет LLM-рассуждения о категориях мест, динамическую память траекторий и временные графы переходов с semantic IDs, полученными через RQ-VAE. Для прогноза следующего POI на трёх датасетах авторы сообщают о среднем приросте Acc@5 и Acc@10 на 5,29 и 4,52 процентного пункта относительно сильнейшего базового метода.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-16404" start="154"><li><strong><a href="https://arxiv.org/abs/2611.16404">ReSID: Rethinking Long-Tail Retrieval in Generative Recommendation through Item Reachability</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-12</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Alibaba International Digital Commerce Group</span>; Nankai University</li>
+<li><strong>Теги:</strong> <span class="badge">parallel IDs</span> <span class="badge">long-tail reachability</span> <span class="badge">partial matching</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.16404">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Работа исследует, на каких этапах построения semantic IDs, декодирования и сопоставления теряются товары длинного хвоста. ReSID сочетает длинные параллельные IDs, beam search с поправкой на популярность и пользовательскую семантику и частичное сопоставление кодов; авторы сообщают об улучшении long-tail retrieval при конкурентной общей точности и промышленном внедрении.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-32855" start="155"><li><strong><a href="https://arxiv.org/abs/2611.32855">Speculative Decoding for Semantic-ID-Based Generative Recommendations</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-24</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Etsy Inc.</span></li>
+<li><strong>Теги:</strong> <span class="badge">speculative decoding</span> <span class="badge">top-k certification</span> <span class="badge">branch-and-bound</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.32855">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>SIDECAR проверяет, совпадает ли набор кандидатов с точным top-K генеративной модели с Semantic IDs. Если бюджета недостаточно для точного результата, декодер выдаёт границу ошибки, чего обычный beam search не делает.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-33628" start="156"><li><strong><a href="https://arxiv.org/abs/2611.33628">Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-25</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Hangzhou Dianzi University; <span class="industry">NetEase Cloud Music</span></li>
+<li><strong>Теги:</strong> <span class="badge">residual quantization</span> <span class="badge">audio recommendation</span> <span class="badge">cross-domain transfer</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.33628">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>CAMAR строит Semantic IDs остаточным квантованием текстовых, визуальных и аудиопризнаков и разделяет общие и доменные предпочтения. В онлайн A/B-тестах NetEase авторы сообщают об улучшениях для песен, плейлистов и подкастов.</div></div></li>
+</ul>
+<h2 id="category-generative-retrieval">Generative retrieval и generative recommendation (130)</h2>
 <ol id="paper-genre_autoregressive_entity_retrieval_summary" start="1"><li><strong><a href="https://openreview.net/forum?id=5k8F6UU39V">Autoregressive Entity Retrieval (GENRE)</a></strong></li></ol>
 <ul>
 <li><strong>Дата публикации:</strong> 2021-01-12</li>
@@ -2019,11 +2235,389 @@ main > ol[start]:has(+ ul .read-status-control[data-status="read"]) > li > stron
 <li><strong>Дата публикации:</strong> 2026-09-08</li>
 <li><strong>Дата добавления:</strong> 2026-09-16</li>
 <li><strong>Аффилиации:</strong> Artefact Research Center; INSA Rennes, IRISA, CNRS, Université de Rennes; MICS, CentraleSupélec, Université Paris-Saclay</li>
-<li><strong>Теги:</strong> <span class="badge">generative retrieval</span> <span class="badge">DSI</span> <span class="badge">reproducibility</span> <span class="badge">document IDs</span> <span class="badge new-paper">Новое</span></li>
+<li><strong>Теги:</strong> <span class="badge">generative retrieval</span> <span class="badge">DSI</span> <span class="badge">reproducibility</span> <span class="badge">document IDs</span></li>
 <li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.08860">открыть статью</a></li>
 <li><strong>Выжимка:</strong><div class="takeaway"><div>ReDSI закрывает проблему воспроизводимости Differentiable Search Indexing: это открытая реализация DSI с atomic, naive и semantic document IDs и параметризуемым, документированным pipeline построения NQ320K. Авторы получают конкурентные результаты и систематически сравнивают качество retrieval, parameter efficiency, методы обучения и стратегии decoding при уменьшении масштаба модели.</div></div></li>
 </ul>
-<h2 id="category-llm-agents">LLM, агенты и языковые профили в рекомендациях (66)</h2>
+<ol id="paper-arxiv-2609-15598" start="89"><li><strong><a href="https://arxiv.org/abs/2609.15598">Self-Evolving Memory for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-14</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> National University of Singapore; <span class="industry">Meta AI</span></li>
+<li><strong>Теги:</strong> <span class="badge">continual learning</span> <span class="badge">sparse memory</span> <span class="badge">preference drift</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.15598">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Авторы формулируют evolution conflict: при continual-обновлении общего autoregressive пространства доминирующие пользовательские паттерны вытесняют редкие. LION изолирует динамику через разреженный key-value memory layer и усиливает недопредставленные сдвиги предпочтений consolidation-loss-ом, улучшая разные режимы непрерывной эволюции.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2609-16560" start="90"><li><strong><a href="https://arxiv.org/abs/2609.16560">ReliGRec: Reliability-Oriented LLM-Based Generative Recommendation via User-Risk-Aware Prompt Routing</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-15</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Central South University; Beihang University; South China University of Technology</li>
+<li><strong>Теги:</strong> <span class="badge">semantic ids</span> <span class="badge">prompt routing</span> <span class="badge">weak supervision</span> <span class="badge">collaborative context</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.16560">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>ReliGRec оценивает слабый пользовательский риск по Behavior Token и temporal Graph Tokens и маршрутизирует запрос в обычный либо осторожный prompt. Collaborative context затем участвует в генерации Semantic ID следующего item, позволяя управлять устойчивостью рекомендации прямо во время decoding и анализировать компромисс качества и стоимости.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2609-29983" start="91"><li><strong><a href="https://arxiv.org/abs/2609.29983">From Interests to Semantic IDs: Retrieval-Grounded Credit Assignment for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-24</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Emory University; <span class="industry">Microsoft</span>; Cornell University</li>
+<li><strong>Теги:</strong> <span class="badge">semantic ids</span> <span class="badge">span-level credit</span> <span class="badge">retrieval grounding</span> <span class="badge">reinforcement learning</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.29983">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Работа устраняет разрыв в назначении награды при RL-обучении генеративного рекомендателя: отдельные гипотезы интересов проверяются замороженным ретривером, а положительный сигнал получают только те фрагменты рассуждения, которые действительно находят целевой товар. На трёх наборах Amazon такой span-level credit assignment стабильно улучшает рекомендацию Semantic ID.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2609-29973" start="92"><li><strong><a href="https://arxiv.org/abs/2609.29973">Learning Better Reasoning for Generative Recommendation with Semantic IDs</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-24</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Emory University; <span class="industry">Microsoft</span>; Cornell University</li>
+<li><strong>Теги:</strong> <span class="badge">semantic ids</span> <span class="badge">reasoning selection</span> <span class="badge">catalog constraints</span> <span class="badge">ranking rewards</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.29973">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Evo-Rec сначала связывает Semantic ID с текстовым и поведенческим контекстом, затем отбирает рассуждения, улучшающие предсказание целевого товара, и дообучает политику с catalog-constrained генерацией и ranking-aware наградой. На трёх наборах Amazon метод превосходит дискриминативные, генеративные и reasoning-enhanced базовые модели.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2609-29180" start="93"><li><strong><a href="https://arxiv.org/abs/2609.29180">X-Rec Technical Report</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-24</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">TikTok Data — Content Intelligence и Feed Quality</span>; индивидуальная привязка аффилиаций к авторам в первоисточнике не указана</li>
+<li><strong>Теги:</strong> <span class="badge">continuous item generation</span> <span class="badge">riemannian flow matching</span> <span class="badge">ann retrieval</span> <span class="badge">online deployment</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.29180">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>X-Rec генерирует в непрерывном пространстве item-эмбеддингов несколько поисковых триггеров с помощью flow matching, избегая квантования Semantic ID и последовательного декодирования. Модель сопоставима по качеству с SID-авторегрессией, в 3,46 раза производительнее и уже использована как retrieval-источник в TikTok.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-05670" start="94"><li><strong><a href="https://arxiv.org/abs/2610.05670">Generate What You Can Trust: Content Credibility in Generative Recommenders</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-05</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Data Science Institute, University of Technology Sydney; New York University Abu Dhabi</li>
+<li><strong>Теги:</strong> <span class="badge">content credibility</span> <span class="badge">credibility-aware tokenization</span> <span class="badge">discrete diffusion</span> <span class="badge">asymmetric masking</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.05670">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>CreGR вводит достоверность контента в обе стадии генеративных рекомендаций. Токенизатор разделяет сигналы надёжных и ненадёжных объектов, а дискретный диффузионный генератор асимметрично маскирует связанные с недостоверностью токены, стараясь не затронуть предпочтения пользователя; подход проверен на трёх датасетах.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-08716" start="95"><li><strong><a href="https://arxiv.org/abs/2610.08716">Disentangling Paradigm, Identifier, and Decoding in Generative Retrieval</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-06</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Artefact Research Center</li>
+<li><strong>Теги:</strong> <span class="badge">diffusion retrieval</span> <span class="badge">autoregressive retrieval</span> <span class="badge">DocID ablations</span> <span class="badge">one-pass scoring</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.08716">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Контролируемое сравнение авторегрессионного и диффузионного retrieval разделяет влияние архитектуры, идентификаторов и декодирования. Выбор декодирования сам меняет Hit@1 диффузионных моделей на 6,6–13,7 п.п.; однопроходное оценивание кодов часто лучше generate-and-match, но авторегрессия сохраняет преимущество по Hit@1.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-12977" start="96"><li><strong><a href="https://arxiv.org/abs/2610.12977">Beyond Semantic IDs: Finite-Beam Reachability and Continuous-Query Generation in Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-09</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Не удалось установить по доступному первоисточнику</li>
+<li><strong>Теги:</strong> <span class="badge">finite-beam reachability</span> <span class="badge">continuous queries</span> <span class="badge">dense retrieval</span> <span class="badge">SID baselines</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.12977">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Работа различает уникальность SID, возможность оценить объект и фактическую достижимость объекта при конечном beam search. CQG-Single и CQG-AR вместо дискретных SID генерируют непрерывные поисковые запросы; в согласованном протоколе CQG-Single превосходит TIGER-подобный baseline во всех семи запусках при меньшем числе обучаемых параметров.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-15864" start="97"><li><strong><a href="https://arxiv.org/abs/2610.15864">Personalized LLM Recommendation with Semantic IDs: Autoregressive Beam Search vs. Multi-Token Prediction</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-11</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Netflix Personalization Foundations Team</span></li>
+<li><strong>Теги:</strong> <span class="badge">semantic IDs</span> <span class="badge">beam search</span> <span class="badge">multi-token prediction</span> <span class="badge">streaming recommendation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.15864">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Промышленное сравнение Netflix исследует авторегрессионный beam search и параллельное multi-token prediction для SID внутри многозадачной LLM. Beam search лучше по ранжированию и content QA и примерно в 2,6 раза дешевле в обучении на масштабе Qwen3-8B; MTP выигрывает только по чистой пропускной способности инференса.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-17368" start="98"><li><strong><a href="https://arxiv.org/abs/2610.17368">HASTE: Hierarchical and Attribute-aware Supervision for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-12</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Glance</span></li>
+<li><strong>Теги:</strong> <span class="badge">hierarchical supervision</span> <span class="badge">item attributes</span> <span class="badge">long tail</span> <span class="badge">training convergence</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.17368">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>HASTE добавляет иерархический и атрибутный надзор к обучению генерации semantic ID. Первый использует уровни SID и примерно вдвое ускоряет сходимость, второй помогает сохранять свойства редких объектов; эффективность и качество длинного хвоста проверяются на fashion-бенчмарке и нескольких доменах Amazon.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-16132" start="99"><li><strong><a href="https://arxiv.org/abs/2610.16132">UniSGR-V2: Stepwise Target-Side Feature Anticipation and Crossing for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-12</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Alibaba International Digital Commerce Group</span></li>
+<li><strong>Теги:</strong> <span class="badge">target-side features</span> <span class="badge">stepwise decoding</span> <span class="badge">feature crossing</span> <span class="badge">production A/B</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.16132">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>TacGR внутри UniSGR-V2 предсказывает непрерывные target-side признаки до генерации каждого кода SID и скрещивает их с префиксом и историей. Семантическое закрепление и маска видимости ограничивают коллапс и шум; онлайн-тест Lazada показывает рост заказов на 5,55% и GMV на 3,09%.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-16979" start="100"><li><strong><a href="https://arxiv.org/abs/2610.16979">WeGR: Towards Unified Generative Retrieval via Behavior-aware Tokenization and Preference Alignment</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-12</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Не удалось установить по доступному первоисточнику</li>
+<li><strong>Теги:</strong> <span class="badge">behavior-aware tokenization</span> <span class="badge">codebook collapse</span> <span class="badge">prefix rewards</span> <span class="badge">production A/B</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.16979">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>WeGR объединяет поведенчески информированный CoCo-VAE-токенизатор с Dynamic Horizon Policy Optimization, постепенно расширяющим горизонт вознаграждения от префикса SID до полного объекта. Шестинедельный промышленный A/B-тест показывает рост заказов на 2,539% при снижении использования CPU и GPU примерно на четверть.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-19065" start="101"><li><strong><a href="https://arxiv.org/abs/2610.19065">Revisiting Generative vs. Dense Retrieval: A Static Value Prior Reverses the Gap</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-13</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Shopify</span>; University of Toronto</li>
+<li><strong>Теги:</strong> <span class="badge">dense retrieval baseline</span> <span class="badge">static value prior</span> <span class="badge">popularity</span> <span class="badge">retrieval evaluation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.19065">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Преимущество генеративного поиска наблюдалось по ценности лучшего релевантного объекта среди пользователей, покрытых обоими методами. Плотный поиск уже лидировал по точному recall и ценности релевантных объектов по списку; после добавления статического приора он вышел вперёд и по первой метрике.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-25805" start="102"><li><strong><a href="https://arxiv.org/abs/2610.25805">OneChord: Distill What You Rank, Recommend in One Pass</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-19</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of Chinese Academy of Sciences</li>
+<li><strong>Теги:</strong> <span class="badge">one-pass decoding</span> <span class="badge">score fusion</span> <span class="badge">catalog normalization</span> <span class="badge">refinement distillation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.25805">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>OneChord использует одно нормализованное по каталогу распределение для обучения, дистилляции и serving, объединяя вероятности SID с item-matching оценками. Замороженный denoiser создаёт уточнённые цели для однопроходного студента; на шести датасетах Amazon средний прирост Recall@5 составляет 6,30% при небольшом ускорении генерации.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-27898" start="103"><li><strong><a href="https://arxiv.org/abs/2610.27898">SPAR: Stepwise Personalized Autoregressive Recommendation with Prefix-Balanced Semantic IDs</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-20</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of Electronic Science and Technology of China; University of Science and Technology of China; HUJING Digital Media &amp; Entertainment Group; Southwest Jiaotong University</li>
+<li><strong>Теги:</strong> <span class="badge">prefix balancing</span> <span class="badge">long-term history</span> <span class="badge">target-prefix retention</span> <span class="badge">video recommendation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.27898">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>SPAR сочетает префикс-зависимое извлечение пользовательских свидетельств с балансировкой нагрузок между ветвями SID. На Youku это улучшает удержание целевого префикса и уменьшает перекос ветвей; семидневный A/B-тест на 10% трафика показывает рост времени просмотра на пользователя на 3,95%.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-29298" start="104"><li><strong><a href="https://arxiv.org/abs/2610.29298">Generative Recommenders Forget the Long Tail: Restoring Memorization in Retrieval and Ranking</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-21</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of Science and Technology of China; независимый исследователь</li>
+<li><strong>Теги:</strong> <span class="badge">long tail</span> <span class="badge">beam pruning</span> <span class="badge">co-occurrence</span> <span class="badge">candidate expansion</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.29298">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>CAPE объясняет потерю длинного хвоста двумя эффектами: раннее отсечение SID-префиксов и низкие likelihood-оценки даже найденных редких объектов. Training-free канал совместной встречаемости расширяет пул и калибрует ранжирование, улучшая tail-accuracy на товарных и музыкальных данных при небольшой добавочной задержке.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-30675" start="105"><li><strong><a href="https://arxiv.org/abs/2610.30675">OneLatent: Latent Reasoning for Efficient Foundation Recommendation Models</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-22</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Kuaishou Technology</span></li>
+<li><strong>Теги:</strong> <span class="badge">latent reasoning</span> <span class="badge">chain-of-thought distillation</span> <span class="badge">foundation recommenders</span> <span class="badge">production A/B</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.30675">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>OneLatent сжимает явные Chain-of-Thought рассуждения foundation-рекомендателя в несколько обучаемых латентных токенов. Адаптивный многовидовой учитель, трёхэтапное выравнивание и curriculum post-training позволяют рассуждать без длинного текстового вывода; подход проверен на промышленном Kuaishou и открытом LLM-Rec бенчмарке.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-32943" start="106"><li><strong><a href="https://arxiv.org/abs/2610.32943">Knowledge Distillation across Item and Code Spaces for Parallel Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-23</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> The Hong Kong University of Science and Technology; University of Science and Technology of China</li>
+<li><strong>Теги:</strong> <span class="badge">parallel decoding</span> <span class="badge">item distributions</span> <span class="badge">code marginals</span> <span class="badge">knowledge distillation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.32943">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Авторы сообщают средние приросты Recall@10 на 15,39% для согласования распределений по объектам и NDCG@10 на 8,28% для согласования маргинальных распределений кодов; это приросты, а не абсолютные значения метрик.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-32980" start="107"><li><strong><a href="https://arxiv.org/abs/2610.32980">Separating Thinking from Spelling for Efficient Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-23</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Не удалось установить по доступному первоисточнику</li>
+<li><strong>Теги:</strong> <span class="badge">lightweight decoder</span> <span class="badge">beam search</span> <span class="badge">history compression</span> <span class="badge">serving throughput</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.32980">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Deco отделяет понимание истории от записи идентификатора: тяжёлая модель один раз формирует компактный концепт следующего объекта, а лёгкий декодер выполняет весь beam search. На семи датасетах качество сопоставимо или выше baseline, а throughput при бюджете p95 50 мс выше в 3,2–8,6 раза.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-33435" start="108"><li><strong><a href="https://arxiv.org/abs/2610.33435">PinGER: Token-Efficient Generative Retrieval with Semantic IDs</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-24</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Pinterest</span></li>
+<li><strong>Теги:</strong> <span class="badge">semantic IDs</span> <span class="badge">history compression</span> <span class="badge">constrained decoding</span> <span class="badge">production A/B</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.33435">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>PinGER сохраняет генерацию semantic ID, но на входе использует один плотный токен на объект истории. Управление целями, RL и специализированный beam-search serving дали в Related Pins рост сохранений свежих пинов на 3,60% и всех сохранений на 0,62%, при снижении сквозной задержки на 0,7%.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-34700" start="109"><li><strong><a href="https://arxiv.org/abs/2610.34700">DPE-Rec: Diversity-Preserving and Efficient Diffusion Language Model Recommendation for Bundle Construction</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-26</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Arizona State University; Stevens Institute of Technology</li>
+<li><strong>Теги:</strong> <span class="badge">diffusion LLM</span> <span class="badge">bundle completion</span> <span class="badge">diversity</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.34700">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>DPE-Rec использует diffusion LLM для дополнения неупорядоченных товарных наборов. Semantic-fork-aware GRPO не даёт поздним уточняющим токенам преждевременно сужать разнообразие, а дистилляция по качественным псевдотраекториям поддерживает надёжное раскрытие нескольких токенов за шаг и уменьшает число denoising-итераций.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-35218" start="110"><li><strong><a href="https://arxiv.org/abs/2610.35218">MuSID-KD: Multigranularity Knowledge Distillation for Generative Recommendation with Semantic IDs</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-26</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> East China Normal University; Fudan University</li>
+<li><strong>Теги:</strong> <span class="badge">knowledge distillation</span> <span class="badge">prefix marginals</span> <span class="badge">ranking supervision</span> <span class="badge">lightweight students</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.35218">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>MuSID-KD дистиллирует генеративного учителя с учётом многоуровневой структуры SID. Выравнивание распределений групп с общими префиксами сочетается с распределением надзора по влиянию каждого уровня на ранжирование; три лёгкие архитектуры студентов улучшают качество без изменения своей онлайн-структуры.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-35256" start="111"><li><strong><a href="https://arxiv.org/abs/2610.35256">Octen-WebGR: Scaling Generative Retrieval to 200 Million Web Pages</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-26</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Не удалось установить по доступному первоисточнику</li>
+<li><strong>Теги:</strong> <span class="badge">navigational search</span> <span class="badge">web-scale indexing</span> <span class="badge">two-token IDs</span> <span class="badge">URL constraints</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.35256">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Octen-WebGR параметрически моделирует поиск по 201 млн страниц, но допустимые двухтокенные SID сопоставляет с реальными URL по отдельной таблице. Top-1 составляет 59,6% против 46,5% у плотного ретривера с учётом кликов.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-34764" start="112"><li><strong><a href="https://arxiv.org/abs/2610.34764">SLIDE: Search-to-List Item Distillation for Single-Rollout Generative Retrieval</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-26</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Zhejiang University; <span class="industry">Taobao &amp; Tmall Group of Alibaba</span></li>
+<li><strong>Теги:</strong> <span class="badge">listwise generation</span> <span class="badge">search distillation</span> <span class="badge">greedy decoding</span> <span class="badge">semantic IDs</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.34764">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>SLIDE переносит дорогой пообъектный beam search в офлайн-учителя, а его упорядоченные SID превращает в цели дистилляции целого списка. Студент выдаёт Top-K за один жадный проход; на FORGE и Taobao Search сильные учителя позволяют превзойти исходный beam-search вариант без соответствующих онлайн-затрат.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-36973" start="113"><li><strong><a href="https://arxiv.org/abs/2610.36973">KL-MOPD: Discrepancy-Aware Multi-Objective On-Policy Distillation for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-27</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Zhejiang University; <span class="industry">Alibaba Group</span></li>
+<li><strong>Теги:</strong> <span class="badge">multi-objective distillation</span> <span class="badge">token supervision</span> <span class="badge">online A/B</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.36973">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>KL-MOPD дистиллирует несколько одноцелевых учителей в генеративного рекомендателя, распределяя их токенные веса пропорционально исходному KL-расхождению со студентом. Это усиливает надзор труднее усваиваемой цели на каждом шаге SID и адресует как локальный дисбаланс, так и смену сложности учителей между токенами.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-37286" start="114"><li><strong><a href="https://arxiv.org/abs/2610.37286">LESSRec: Level-Specific History Modeling for Semantic ID-Based Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-27</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Chongqing University; Griffith University</li>
+<li><strong>Теги:</strong> <span class="badge">level-specific history</span> <span class="badge">semantic IDs</span> <span class="badge">cross-attention</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.37286">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>LESSRec кодирует историю отдельно по уровням semantic ID и при предсказании очередного кода обращается прежде всего к истории того же уровня. Второй cross-attention канал сохраняет целостную семантику объектов; вариант LESSRec+ дополнительно сокращает вычисления, что проверяется на трёх датасетах и трёх токенизаторах.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-37973" start="115"><li><strong><a href="https://arxiv.org/abs/2610.37973">Merge and Branch: Efficient Tree-Structured Supervised Fine-Tuning of LLMs for Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-27</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Georgia Institute of Technology</li>
+<li><strong>Теги:</strong> <span class="badge">structured fine-tuning</span> <span class="badge">history compression</span> <span class="badge">tree attention</span> <span class="badge">KV cache</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.37973">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Merge and Branch сжимает текст и SID истории в небольшое число токенов и обучает несколько независимых целевых SID от одного общего контекста. Древовидные FlashAttention и KV-cache переиспользуют вычисления истории в обучении и декодировании, повышая эффективность при сильном качестве на открытых бенчмарках.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-37584" start="116"><li><strong><a href="https://arxiv.org/abs/2610.37584">REGER: Modeling inter-item Relations with Semantic IDs for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-27</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of Electronic Science and Technology of China</li>
+<li><strong>Теги:</strong> <span class="badge">inter-item relations</span> <span class="badge">SID prefix tree</span> <span class="badge">preference distillation</span> <span class="badge">semantic pretraining</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.37584">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>REGER явно переносит межобъектные отношения в генеративные рекомендации: семантическое предобучение генерирует SID соседей, локальное и глобальное внимание моделируют историю, а дискриминативный учитель дистиллирует распределения допустимых следующих кодов. Теоретическое разложение предпочтений по префиксам поддерживается улучшениями на реальных датасетах.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-37281" start="117"><li><strong><a href="https://arxiv.org/abs/2610.37281">RPSD: Retrieval-Privileged On-Policy Self-Distillation with Optimal Transport</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-27</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Nagoya University; Shenzhen University; Sichuan Agricultural University; Guangdong Laboratory of Artificial Intelligence and Digital Economy; Tongji University</li>
+<li><strong>Теги:</strong> <span class="badge">on-policy distillation</span> <span class="badge">token credit</span> <span class="badge">optimal transport</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.37281">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>RPSD использует on-policy самодистилляцию с привилегированным учителем для токен-специфического credit assignment. Учитель дополнительно получает коллаборативные траектории похожих пользователей, выбранные через учитывающий время optimal transport и разнообразие, чтобы обучение LLM-рекомендателя не ограничивалось единичной историей.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-36954" start="118"><li><strong><a href="https://arxiv.org/abs/2610.36954">When Diffusion Recommenders Stop Sampling: Preserving Generative Diversity</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-27</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Criteo AI Lab; Sorbonne Université; CNRS; ISIR</li>
+<li><strong>Теги:</strong> <span class="badge">diffusion recommendation</span> <span class="badge">sampling diversity</span> <span class="badge">next-item prediction</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.36954">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>DARTS устраняет коллапс сэмплирования в диффузионных next-item рекомендателях, разделяя обучение представлений, генеративную модель и финальное ранжирование. Замороженное латентное пространство и отложенный ranking-надзор сохраняют разнообразие; на трёх категориях Amazon заявлены улучшения ranking-метрик на 7–12%, а агрегация сэмплов даёт дополнительный выигрыш.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-38378" start="119"><li><strong><a href="https://arxiv.org/abs/2610.38378">Towards Reliable, Scalable, and Value-Aligned Generative Recommendation for Large-Scale Advertising</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-28</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Kuaishou Technology</span></li>
+<li><strong>Теги:</strong> <span class="badge">ad retrieval</span> <span class="badge">multi-path IDs</span> <span class="badge">prefix rewards</span> <span class="badge">value-guided pruning</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.38378">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>GR4AD-X улучшает промышленную генеративную рекламу через многопутевое назначение SID, масштабирование ёмкости при ограничениях serving и единое value-guided обучение генерации и дискриминации. Префиксные rewards и value-aware pruning помогают не терять ценные кандидаты; онлайн-тесты Kuaishou дают суммарно +3,07% выручки к работающему GR4AD.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-39273" start="120"><li><strong><a href="https://arxiv.org/abs/2610.39273">PFA: Attention Can Be Progressively Focused in Long-Sequence Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-29</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Alibaba International Digital Commerce Group</span>; Zhejiang University</li>
+<li><strong>Теги:</strong> <span class="badge">sparse attention</span> <span class="badge">long histories</span> <span class="badge">KV cache</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.39273">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>PFA ускоряет декодирование генеративного рекомендателя на длинных историях: после первого полного attention агрегируется общая важность токенов между beams, KV-cache переставляется в непрерывную память, а бюджет внимания геометрически сокращается. Метод использует наблюдаемые устойчивость рангов важности и постепенную фокусировку внимания.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-39984" start="121"><li><strong><a href="https://arxiv.org/abs/2610.39984">R2QRec: Learning Recommendation Queries from Retrieval Feedback</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-29</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Kuaishou Technology</span>; Hong Kong Baptist University</li>
+<li><strong>Теги:</strong> <span class="badge">query generation</span> <span class="badge">retrieval feedback</span> <span class="badge">policy refinement</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.39984">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>R2QRec учит генератор рекомендательных запросов без размеченных запросов: фиксированный retriever сначала проверяет синтетические формулировки, затем ранг целевого объекта служит обратной связью для policy refinement. Обучается только генератор, индекс остаётся фиксированным; метод проверен на трёх открытых датасетах и разных генераторах.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-03272" start="122"><li><strong><a href="https://arxiv.org/abs/2611.03272">Diverse-Teacher On-Policy Distillation for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-02</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of Science and Technology of China; National University of Singapore; <span class="industry">Alibaba Group</span></li>
+<li><strong>Теги:</strong> <span class="badge">on-policy distillation</span> <span class="badge">long-tail exposure</span> <span class="badge">specialized teachers</span> <span class="badge">online evaluation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.03272">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>HERO борется с усилением popularity bias при on-policy-дистилляции генеративного рекомендателя. Два учителя специализируются на популярных и редких товарах, а rollout дополнительно охватывает хвост; онлайн на 1688 GMV вырос на 3,412%.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-02457" start="123"><li><strong><a href="https://arxiv.org/abs/2611.02457">Multi-Teacher Reasoning Distillation for LLM Recommendation with Self-Exploration</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-02</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> The Hong Kong Polytechnic University; Nanyang Technological University</li>
+<li><strong>Теги:</strong> <span class="badge">multi-teacher distillation</span> <span class="badge">rank-gain supervision</span> <span class="badge">self-exploration</span> <span class="badge">contrastive learning</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.02457">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>MUSE объединяет рассуждения нескольких LLM-учителей с самостоятельным поиском студента. Траектории отбираются по реальному улучшению ранга целевого товара, а контрастивное обучение учит и генерировать полезные рассуждения, и лучше использовать их в рекомендациях.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-02463" start="124"><li><strong><a href="https://arxiv.org/abs/2611.02463">Think Globally, Generate Personally: Multi-View Thinking with Adaptive Generation for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-02</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> City University of Hong Kong; <span class="industry">Tencent</span></li>
+<li><strong>Теги:</strong> <span class="badge">semantic ids</span> <span class="badge">temporal views</span> <span class="badge">adaptive decoding</span> <span class="badge">residual adapters</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.02463">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>MV-Thinker согласует полную и недавнюю историю пользователя до генерации SID, затем персонализирует решения на каждом уровне через иерархические residual-адаптеры. На четырёх открытых датасетах метод превосходит сильные генеративные и дискриминативные базовые модели.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-04259" start="125"><li><strong><a href="https://arxiv.org/abs/2611.04259">ReuseGR: Offline--Online Decoupled Generative Retrieval via Adaptive Prefix Reuse</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-03</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Xidian University; <span class="industry">Alibaba International Digital Commerce Group</span></li>
+<li><strong>Теги:</strong> <span class="badge">sid prefix caching</span> <span class="badge">personalized completion</span> <span class="badge">path distillation</span> <span class="badge">online evaluation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.04259">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>ReuseGR кэширует SID-префиксы, подготовленные офлайн моделью 7B, а персонализированные окончания генерирует онлайн модель 0.5B. По сравнению с полностью онлайн 0.5B задержка ниже на 38,9%, HR@100 выше на 3,83 п.п.; онлайн CTR вырос на 0,93%.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-04715" start="126"><li><strong><a href="https://arxiv.org/abs/2611.04715">ZeroGR: Filtering-First Constrained Decoding for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-03</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> The University of Hong Kong; Peking University; <span class="industry">Kuaishou Technology</span>; Huazhong University of Science and Technology</li>
+<li><strong>Теги:</strong> <span class="badge">constrained decoding</span> <span class="badge">filter-before-score</span> <span class="badge">gpu indexing</span> <span class="badge">index refresh</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.04715">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>ZeroGR сначала отфильтровывает недопустимые продолжения идентификаторов, затем вычисляет оценки только нужных кандидатов. Специализированные GPU-индекс и исполнение ускоряют фильтрацию и scoring до 9,9 раза, уменьшая память и стоимость перестроения индекса.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-06323" start="127"><li><strong><a href="https://arxiv.org/abs/2611.06323">Generative Retrieval under Real-Time Supply Constraints in Local Commerce</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-04</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Rajax Network Technology (Taobao Shangou of Alibaba)</li>
+<li><strong>Теги:</strong> <span class="badge">request-time eligibility</span> <span class="badge">constrained decoding</span> <span class="badge">csr prefix index</span> <span class="badge">merchant ids</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.06323">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Ограничения доступности продавцов компилируются в CSR-индекс допустимых SID-префиксов прямо для запроса; подготовка перекрывается с prefill. Система сокращает выдачу недоступных продавцов, но авторы отдельно оговаривают: экономия вычислений при одинаковом качестве retrieval пока не доказана.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-07866" start="128"><li><strong><a href="https://arxiv.org/abs/2611.07866">Do Recommenders Need to Think in Words? Latent Reasoning for Efficient LLM-Based Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-05</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Tencent</span></li>
+<li><strong>Теги:</strong> <span class="badge">latent reasoning</span> <span class="badge">training-only supervision</span> <span class="badge">semantic ids</span> <span class="badge">inference latency</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.07866">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>На трёх Amazon-бенчмарках HR@10 выше на 4–5% относительно CoT-дистиллированной базовой модели; заявленные 18,3× по снижению задержки измерены при batch=1.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-12296" start="129"><li><strong><a href="https://arxiv.org/abs/2611.12296">RecoGEM: A Serving System for Production-Scale Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-09</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> The University of Hong Kong; <span class="industry">Kuaishou Technology</span>; Peking University; Renmin University of China</li>
+<li><strong>Теги:</strong> <span class="badge">production serving</span> <span class="badge">decoding engine</span> <span class="badge">tail latency</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.12296">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Система сервинга генеративных рекомендаций отделяет специализированный runtime от вычислительного движка и оптимизирует короткое декодирование большого числа кандидатов. На производственных нагрузках OneModel авторы сообщают о более 1000 QPS на инстанс при P99 ниже 35 мс и увеличении пропускной способности в 2,88 раза относительно рассмотренных базовых систем.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-16395" start="130"><li><strong><a href="https://arxiv.org/abs/2611.16395">TriGen: A Generative Paradigm for Trigger-Induced Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-12</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Alibaba International Digital Commerce Group</span>; Nankai University; Independent Researcher</li>
+<li><strong>Теги:</strong> <span class="badge">trigger conditioning</span> <span class="badge">semantic IDs</span> <span class="badge">online A/B</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.16395">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>TriGen адаптирует генерацию semantic IDs к рекомендациям, которые запускаются конкретным кликом пользователя. Модель согласует мгновенный интерес с долговременными предпочтениями через переобработку недавней истории, динамический gating и управление отдельными позициями кодов; онлайн-тесты на шести страновых рынках показали рост выручки и GMV.</div></div></li>
+</ul>
+<h2 id="category-llm-agents">LLM, агенты и языковые профили в рекомендациях (79)</h2>
 <ol start="1"><li><strong><a href="https://doi.org/10.1145/3604915.3609494">Tutorial on Large Language Models for Recommendation</a></strong></li></ol>
 <ul>
 <li><strong>Дата публикации:</strong> 2023-09-14</li>
@@ -2567,7 +3161,124 @@ main > ol[start]:has(+ ul .read-status-control[data-status="read"]) > li > stron
 <li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2608.12184">открыть статью</a></li>
 <li><strong>Выжимка:</strong><div class="takeaway"><div>GALLM вводит обучаемые graph-derived biases в attention LLM, объединяя text--text, item--text и item--item collaborative relations без отдельного graph encoder.</div></div></li>
 </ul>
-<h2 id="category-sequential">Sequential/session recommendation и long историей пользователя (36)</h2>
+<ol id="paper-arxiv-2610-01705" start="67"><li><strong><a href="https://arxiv.org/abs/2610.01705">AgentWebRec: Compact Evidence Fusion over the Agent Web for Personalized Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-01</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> MIIT Key Laboratory of Data and Decision Intelligence, Beihang University; The Hong Kong University of Science and Technology (Guangzhou)</li>
+<li><strong>Теги:</strong> <span class="badge">distributed evidence</span> <span class="badge">personal memory</span> <span class="badge">query budgets</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.01705">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>AgentWebRec рассматривает рекомендацию как ограниченный бюджетом сбор свидетельств у персональных агентов. Модель объединяет семантику кандидата с частной памятью пользователя и при необходимости запрашивает соседних агентов, не собирая их память централизованно; подход оценён на четырёх InstructRec датасетах.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-08136" start="68"><li><strong><a href="https://arxiv.org/abs/2610.08136">Adapting Generative Recommenders for Multi-Turn Interaction</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-06</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> National Taiwan University; Johns Hopkins University</li>
+<li><strong>Теги:</strong> <span class="badge">conversational recommendation</span> <span class="badge">routing token</span> <span class="badge">behavioral replay</span> <span class="badge">user feedback</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.08136">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>На Amazon Beauty и Toys модель сохраняет опору на историю и достигает конкурентного качества, но замена отклонённых объектов ещё не учитывает конкретные атрибуты, указанные в обратной связи.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-07588" start="69"><li><strong><a href="https://arxiv.org/abs/2610.07588">Personal-Agent Mediated Recommendation with Cross-Platform User History</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-06</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of California San Diego; <span class="industry">Meta AI</span></li>
+<li><strong>Теги:</strong> <span class="badge">cross-platform history</span> <span class="badge">personal agents</span> <span class="badge">reranking</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.07588">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>MediateRec формализует персонального LLM-агента, который корректирует платформенный ranking по разрешённой пользователем межплатформенной истории. PAMO использует контрфактическое маскирование для распределения advantage и ограничивает вредные overrides; benchmark отделяет информацию платформы от частного знания агента.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-26831" start="70"><li><strong><a href="https://arxiv.org/abs/2610.26831">AGR: Agentic Generative Retrieval with Tool-Augmented Search</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-19</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Fudan University; <span class="industry">Kuaishou Technology</span>; независимый исследователь</li>
+<li><strong>Теги:</strong> <span class="badge">tool-augmented retrieval</span> <span class="badge">feature acquisition</span> <span class="badge">SID prefixes</span> <span class="badge">production A/B</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.26831">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>AGR чередует генерацию semantic ID с вызовами инструментов: модель сама выбирает, когда запросить дополнительный признак и на каком уровне SID его использовать. Обучение на траекториях с оценкой информативности признаков проверено на промышленном наборе, трёх открытых бенчмарках и в онлайн A/B-тесте.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-26035" start="71"><li><strong><a href="https://arxiv.org/abs/2610.26035">Decision4Rec: A Jev-Inspired Framework of Decision Models on Knowledge and Active Graphs for Multi-Agent Recommender Systems</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-19</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Università degli studi di Bari Aldo Moro; Otto-von-Guericke University; Leibniz Institute for Educational Media, Georg Eckert Institute</li>
+<li><strong>Теги:</strong> <span class="badge">typed decisions</span> <span class="badge">candidate pooling</span> <span class="badge">knowledge graph</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.26035">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Decision4Rec объединяет агентов, knowledge graph, базовый ranker и языковую decision-модель, возвращающую вероятности вариантов. Общий интерфейс позволяет сравнить Jev и открытые Kev-модели; основная часть выигрыша на разреженных каталогах связана с пулом кандидатов и дополнительными агентными знаниями.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-25801" start="72"><li><strong><a href="https://arxiv.org/abs/2610.25801">Learning Complementary Agent Groups via Task Hypergraphs for Next-POI Recommendation with Missing Modalities</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-19</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Swinburne University of Technology; Australian Catholic University; University of Tennessee; University of Tokyo; Deakin University</li>
+<li><strong>Теги:</strong> <span class="badge">next POI</span> <span class="badge">task hypergraphs</span> <span class="badge">missing modalities</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.25801">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>CATH учится собирать дополняющие друг друга группы LLM-агентов для next-POI рекомендации с отсутствующими текстами и изображениями. Гиперграф связывает роли агентов, задачу и кандидатов, а policy учитывает вычислительную стоимость; на трёх географических датасетах заявлен прирост NDCG@20 на 8,4–9,1% к сильнейшему baseline.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-39289" start="73"><li><strong><a href="https://arxiv.org/abs/2610.39289">Federated Recommender Agents</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-29</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Pohang University of Science and Technology; Sungkyunkwan University</li>
+<li><strong>Теги:</strong> <span class="badge">federated agents</span> <span class="badge">cross-user reasoning</span> <span class="badge">decision memory</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.39289">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>FedRecAgent позволяет локальным LLM-рекомендательным агентам обмениваться обобщёнными рассуждениями, не передавая личные истории и не обновляя параметры LLM. Опыт хранится как Condition–Transition–Reasoning, а семантическая и решающая память помогают выбирать релевантное коллективное знание; эксперименты охватывают три домена и разную разреженность.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-02453" start="74"><li><strong><a href="https://arxiv.org/abs/2611.02453">RecGroupMemory: Feedback-Aware Cohort Memory for E-Commerce Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-02</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> аффилиации авторов не указаны</li>
+<li><strong>Теги:</strong> <span class="badge">cohort memory</span> <span class="badge">feedback revision</span> <span class="badge">recommendation planning</span> <span class="badge">online comparison</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.02453">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Относительно варианта без памяти число пользователей, совершивших транзакции по рекомендациям, выросло на 1,58% у памяти без обновлений по обратной связи и на 1,78% у памяти с такими обновлениями.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-04459" start="75"><li><strong><a href="https://arxiv.org/abs/2611.04459">$τ$-Rec-Books: A Disclosure-Controlled Benchmark for Requirement Elicitation in Agentic Recommender Systems</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-03</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Independent Researcher, Mountain View, CA, USA; Princeton University</li>
+<li><strong>Теги:</strong> <span class="badge">requirement elicitation</span> <span class="badge">disclosure control</span> <span class="badge">simulated users</span> <span class="badge">metadata evaluation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.04459">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>τ-Rec-Books проверяет, умеют ли агенты выяснять требования к книгам: 450 задач, каталог из 20 000 книг и проверка без LLM-судьи. Средняя успешность падает с 0,975 при сразу известных требованиях до 0,283 при скрытых; агенты плохо используют отказы для уточнения потребностей.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-05319" start="76"><li><strong><a href="https://arxiv.org/abs/2611.05319">HARP: Training-Free Dual-Profile Agentic Communication for LLM-Based Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-03</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Harbin Institute of Technology, Shenzhen; Great Bay University; Shenzhen Loop Area Institute</li>
+<li><strong>Теги:</strong> <span class="badge">dual profiles</span> <span class="badge">profile-based retrieval</span> <span class="badge">reflective memory</span> <span class="badge">training-free recommendation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.05319">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>HARP без дообучения добавляет симметричные профили пользователей и товаров, переносит их сопоставление в retrieval и обновляет память рефлексивным проходом. На четырёх бенчмарках Hit@1 выше на 6,9–24,0% относительно сильнейшего опубликованного базового метода.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-05862" start="77"><li><strong><a href="https://arxiv.org/abs/2611.05862">CARTBench: Rubric-Based Evaluation of Shopping Advice for Complex and Ambiguous Requests with Timelines</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-04</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Tsinghua University; Xiaohongshu Inc.; Shanghai Jiao Tong University; Zhejiang University</li>
+<li><strong>Теги:</strong> <span class="badge">shopping advice</span> <span class="badge">multi-turn evaluation</span> <span class="badge">expert rubrics</span> <span class="badge">requirement tracking</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.05862">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Три из десяти моделей превысили 90% по Core; ни одна не превысила 45% по Excellence.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-15426" start="78"><li><strong><a href="https://arxiv.org/abs/2611.15426">SimRec: Learning to Search, Ask, and Recommend from Simulated Interaction</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-11</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Zhejiang University; Tsinghua University; Hikvision Research Institute</li>
+<li><strong>Теги:</strong> <span class="badge">user simulation</span> <span class="badge">tool use</span> <span class="badge">conversational recommendation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.15426">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>SimRec обучает всю политику LLM-агента — искать товары, задавать вопросы и пересматривать отклонённые рекомендации — с помощью симулятора пользователя и GRPO. На ESCI и Amazon C4 обучение агента Qwen3-4B повысило NDCG@100; анализ показывает более частую проверку кандидатов и восстановление после отказов пользователя.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-34407" start="79"><li><strong><a href="https://arxiv.org/abs/2611.34407">Agentic Waterfall: An Intent-Driven Information Discovery Framework for Reclaiming User Control in the Attention Economy</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-25</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> 2012 Laboratories, Huawei</li>
+<li><strong>Теги:</strong> <span class="badge">feed steering</span> <span class="badge">persistent user state</span> <span class="badge">replay evaluation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.34407">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Авторы сообщают об улучшении до 16,1% относительно сильнейшего базового метода на новом тесте с реальными метаданными, но симулированными историями взаимодействий.</div></div></li>
+</ul>
+<h2 id="category-sequential">Sequential/session recommendation и long историей пользователя (41)</h2>
 <ol start="1"><li><strong><a href="https://arxiv.org/abs/2306.11114">Generative Sequential Recommendation with GPTRec</a></strong></li></ol>
 <ul>
 <li><strong>Дата публикации:</strong> 2023-06-19</li>
@@ -2865,7 +3576,52 @@ main > ol[start]:has(+ ul .read-status-control[data-status="read"]) > li > stron
 <li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2608.23131">открыть статью</a></li>
 <li><strong>Выжимка:</strong><div class="takeaway"><div>DuELRec сочетает domain-gated single- и cross-domain experts с item-level contrastive learning, чтобы уменьшать negative transfer в CDSR.</div></div></li>
 </ul>
-<h2 id="category-multimodal">Multimodal, content-aware и cold-start recommendation (25)</h2>
+<ol id="paper-arxiv-2610-03923" start="37"><li><strong><a href="https://arxiv.org/abs/2610.03923">Learning Robust Personalized Prompts for LLM-Driven Sequential Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-02</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Zhejiang University</li>
+<li><strong>Теги:</strong> <span class="badge">soft prompts</span> <span class="badge">personalization</span> <span class="badge">prompt robustness</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.03923">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>LRPRec учит персонализированные непрерывные промпты для next-item генерации LLM, инициализируя их из текстовых шаблонов. Пользовательские предпочтения добавляются отдельно, а trust-region ограничение сдерживает семантический дрейф общих инструкций; на трёх бенчмарках проверены качество и устойчивость без ручного подбора промптов.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-11501" start="38"><li><strong><a href="https://arxiv.org/abs/2610.11501">Beyond Sequences: Distilling Structured Decision Memory for LLM Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-08</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Alibaba Group</span></li>
+<li><strong>Теги:</strong> <span class="badge">structured memory</span> <span class="badge">heterogeneous feedback</span> <span class="badge">difficult choices</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.11501">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>MARI сохраняет пользовательские цели, ограничения и компромиссы как Structured Decision Memories, полученные офлайн из разнотипного поведения и контента. Извлечение этих свидетельств поддерживает интерпретируемое LLM-ранжирование без длинной сырой истории; особенно проверяется выбор между очень похожими товарами.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-35323" start="39"><li><strong><a href="https://arxiv.org/abs/2610.35323">CRIM: Composable and Reusable Item Memory for Efficient Personalized Retrieval</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-26</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Tsinghua University; <span class="industry">Alibaba International Digital Commerce Group</span></li>
+<li><strong>Теги:</strong> <span class="badge">item memory</span> <span class="badge">LLM retrieval</span> <span class="badge">representation caching</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.35323">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>CRIM отделяет семантическое кодирование объекта от обработки пользовательского запроса: компактные непрерывные item-memories кэшируются и переиспользуются между историями. Совместное обучение с выборочным live re-encoding и обновлением cache сохраняет адаптивность retrieval; на MovieLens-1M, Qilin и LazSeq анализируются качество и сокращение стоимости.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-39518" start="40"><li><strong><a href="https://arxiv.org/abs/2610.39518">Category-Anchored Large Language Models for Next POI Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-29</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Harbin Institute of Technology, Shenzhen; City University of Hong Kong</li>
+<li><strong>Теги:</strong> <span class="badge">next POI</span> <span class="badge">category grounding</span> <span class="badge">LLM reranking</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.39518">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>ANCHOR сначала предсказывает категориальное намерение пользователя с помощью LLM, а не генерирует редкий POI-ID напрямую. Намерение привязывается к конкретным местам через категориальные якоря, память посещений и пользовательские предпочтения, после чего учитывающий историю reranker выбирает конечный POI.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-16159" start="41"><li><strong><a href="https://arxiv.org/abs/2611.16159">From Tokens to Behaviors: Rethinking Generative Recommendation for User Trajectory Prediction</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-12</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Tongji University; The Chinese University of Hong Kong; <span class="industry">Kuaishou Technology</span>; Fudan University</li>
+<li><strong>Теги:</strong> <span class="badge">trajectory prediction</span> <span class="badge">parallel SID decoding</span> <span class="badge">recurrent state</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.16159">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>TraGR прогнозирует последовательности будущих взаимодействий на уровне действий: параллельно генерирует токены SID внутри одного действия, обновляет рекуррентное состояние и учитывает вероятности альтернатив. Обучение на собственных траекториях и совместных переходах уменьшает разрыв между обучением и применением; на четырёх датасетах получены улучшения для разных горизонтов прогноза.</div></div></li>
+</ul>
+<h2 id="category-multimodal">Multimodal, content-aware и cold-start recommendation (30)</h2>
 <ol start="1"><li><strong><a href="https://arxiv.org/abs/2303.13835">Where to Go Next for Recommender Systems? ID- vs. Modality-based Recommender Models Revisited</a></strong></li></ol>
 <ul>
 <li><strong>Дата публикации:</strong> 2023-07-18</li>
@@ -3072,7 +3828,52 @@ main > ol[start]:has(+ ul .read-status-control[data-status="read"]) > li > stron
 <li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2608.02477">открыть статью</a></li>
 <li><strong>Выжимка:</strong><div class="takeaway"><div><strong>Abstract:</strong> Generative Recommendation (GR) formulates recommendation as autoregressive generation over discrete semantic identifiers (IDs). Although recent multimodal GR methods improve semantic ID construction with visual and textual information, they typically require item-level paired observations, restricting tokenization to the intersection of modality availability. Moreover, incorporating unpaired observations is nontrivial because small representation shifts may cross quantization boundaries and produce incompatible identifier sequences. To address this challenge, we propose \textbf{Unpair}ed Modality-Agnostic \textbf{G}enerative \textbf{R}ecommendation (UnpairGR), which learns a unified semantic-ID space from paired, image-only, and text-only observations. UnpairGR confines modality-specific processing to lightweight input projections while sharing the subsequent Transformer and residual codebooks across all observation conditions. Paired observations establish a reliability-guided cross-modal consensus, whereas unimodal observations directly refine the same representations and codes. The learned tokenizer is then fixed to provide stationary targets for a single autoregressive recommender, without feature imputation, modality-specific codebooks, or fallback mappings. Extensive experiments on three benchmark datasets demonstrate that UnpairGR consistently improves recommendation performance under both fully observed and incomplete-observation settings.</div></div></li>
 </ul>
-<h2 id="category-graph">Graph, knowledge-aware, cross-domain и multi-behavior recommendation (15)</h2>
+<ol id="paper-arxiv-2609-18249" start="26"><li><strong><a href="https://arxiv.org/abs/2609.18249">Re2A: Situated Conversational Recommendation via Rubric-based Preference Reasoning and Alignment</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-16</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> The Hong Kong Polytechnic University; Sichuan University; The Chinese University of Hong Kong</li>
+<li><strong>Теги:</strong> <span class="badge">conversational recommendation</span> <span class="badge">scene grounding</span> <span class="badge">preference reasoning</span> <span class="badge">rubric supervision</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.18249">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Re2A решает situated conversational recommendation как reason-then-align: MLLM формирует явное состояние предпочтений под управлением автоматически выбранных rubric-критериев, после чего preference-conditioned оптимизация одновременно согласует ответ с потребностями пользователя и наблюдаемой сценой. Метод превосходит предыдущие подходы на двух SCR-датасетах.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-36958" start="27"><li><strong><a href="https://arxiv.org/abs/2610.36958">PailitaoMMSearch2.0 Technical Report: Scaling Generative Retrieval to Unified End-to-End Multimodal Search</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-27</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Taobao &amp; Tmall Group of Alibaba</span></li>
+<li><strong>Теги:</strong> <span class="badge">image-text queries</span> <span class="badge">product semantic IDs</span> <span class="badge">multimodal retrieval</span> <span class="badge">production A/B</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.36958">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>PailitaoMMSearch генерирует SID товара непосредственно по изображению и свободной текстовой инструкции. Масштабирование данных, намерений и вычислительного бюджета объединено с CPT, SFT и RL; в A/B-тесте Taobao Pailitao заявлены рост транзакций на 27,04% и GMV на 8,94%.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-06349" start="28"><li><strong><a href="https://arxiv.org/abs/2611.06349">PMRecBench: A Benchmark for Personalization in Recommendation Agents under Multimodal Queries</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-04</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University College London; University of Amsterdam</li>
+<li><strong>Теги:</strong> <span class="badge">image-text queries</span> <span class="badge">personalization benchmark</span> <span class="badge">real user histories</span> <span class="badge">diagnostic candidate pools</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.06349">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>PMRecBench объединяет 510 запросов с изображениями и текстом с реальными историями пользователей. Рекомендательные агенты улучшают общее ранжирование, но при добавлении мультимодального запроса хуже учитывают личные предпочтения, чрезмерно ориентируясь на сходство с референсным изображением.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-32780" start="29"><li><strong><a href="https://arxiv.org/abs/2611.32780">C3H: Compression-to-Consensus Criteria Hijacking in Multimodal LLM Recommender Systems</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-24</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> College of Computing and Data Science, Nanyang Technological University</li>
+<li><strong>Теги:</strong> <span class="badge">robustness audit</span> <span class="badge">multimodal ranking</span> <span class="badge">exposure metrics</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.32780">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Аудит выявляет, что мультимодальное сжатие и согласие между модальностями не гарантируют устойчивости рекомендателя к манипуляциям содержимым. Авторы оценивают этот эффект на уровне выдачи.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-34436" start="30"><li><strong><a href="https://arxiv.org/abs/2611.34436">Grounding User Preferences in Shared Multimodal Concepts for Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-25</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> School of Data Science, Fudan University</li>
+<li><strong>Теги:</strong> <span class="badge">canonical concepts</span> <span class="badge">multimodal LLM</span> <span class="badge">preference graph</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.34436">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>MKGE использует мультимодальную LLM, чтобы выделить общие понятия из изображений и названий и связать с ними историю пользователя. Граф рекомендаций на этих понятиях показал улучшения на трёх наборах данных; вклад персональных связей особенно заметен при редких взаимодействиях.</div></div></li>
+</ul>
+<h2 id="category-graph">Graph, knowledge-aware, cross-domain и multi-behavior recommendation (18)</h2>
 <ol start="1"><li><strong><a href="https://recsys.acm.org/recsys23/accepted-contributions/">Multi-Relational Contrastive Learning for Recommendation</a></strong></li></ol>
 <ul>
 <li><strong>Дата публикации:</strong> 2023-09-14</li>
@@ -3196,7 +3997,34 @@ main > ol[start]:has(+ ul .read-status-control[data-status="read"]) > li > stron
 <li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2606.29970">открыть статью</a></li>
 <li><strong>Выжимка:</strong><div class="takeaway"><div><strong>Abstract:</strong> Modern large-scale recommender retrieval is shifting from static similarity matching to dynamic item space navigation, framing retrieval as iterative goal-driven graph traversal. Conventional item-to-item (i2i) methods fall into the "interest tunnel" and fail to excavate deep user interests, while existing index-based retrieval suffers from persistent "search drift", caused by static entry nodes and fixed graph topologies unable to track shifting real-time user intent. To resolve the above defects, we present IID-Nav, a framework modeling retrieval as stateful autonomous graph exploration with three core contributions: (1) A goal-aware navigation policy substituting passive neighborhood expansion with active intent routing supervised by a target discriminator; (2) A recursive state evolution mechanism supporting Indirectly Infinite Depth (IID) via cross-request state reuse, which enables logical unlimited-depth graph traversal without linearly rising inference latency; (3) A trajectory-aligned training paradigm equipped with graph hard negative sampling to stabilize optimization over full navigation paths. Evaluations on billion-level industrial datasets show IID-Nav surpasses mainstream retrieval baselines under strict latency budgets. Empirical results verify that our method alleviates search drift remarkably and retains high precision for deep retrieval paths, offering an efficient, robust retrieval solution for industrial recommendation systems.</div></div></li>
 </ul>
-<h2 id="category-ranking">Ranking, alignment, decoding, CTR, ads и industrial infrastructure (49)</h2>
+<ol id="paper-arxiv-2610-06590" start="16"><li><strong><a href="https://arxiv.org/abs/2610.06590">SPRIG: Semantic-ID-enhanced Paths for Knowledge Graph-based Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-05</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Johannes Kepler University; Albatross AI; Criteo AI Lab; Linz Institute of Technology</li>
+<li><strong>Теги:</strong> <span class="badge">knowledge graph paths</span> <span class="badge">semantic IDs</span> <span class="badge">relational grounding</span> <span class="badge">generative recommendation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.06590">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>SPRIG объединяет semantic ID с генерацией путей по knowledge graph: путь рекомендации завершается содержательно обусловленными кодами объекта вместо непрозрачного item-токена. Это связывает семантическое обобщение с реляционным обоснованием рекомендаций и уменьшает зависимость от больших таблиц произвольных идентификаторов.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-11228" start="17"><li><strong><a href="https://arxiv.org/abs/2610.11228">Multimodal Graph Retrieval-Augmented Sequential Recommendation via Collaborative Filtering Paths</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-08</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of New South Wales</li>
+<li><strong>Теги:</strong> <span class="badge">collaborative paths</span> <span class="badge">multimodal LLM</span> <span class="badge">candidate conditioning</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.11228">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>MGRASRec извлекает из user-item графа коллаборативные пути, обусловленные конкретным кандидатом, и добавляет мультимодальную близость для расширения покрытия. Эти пути и релевантные элементы истории включаются в промпт MLLM; parameter-efficient обучение сохраняет один forward pass на кандидата и улучшает ранжирование на трёх датасетах.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-37280" start="18"><li><strong><a href="https://arxiv.org/abs/2610.37280">Modeling Preference Dependencies with Directed Acyclic Graphs for Narrative-Driven Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-27</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Institute of Information Engineering, Chinese Academy of Sciences; University of Chinese Academy of Sciences; The University of Melbourne; независимый исследователь</li>
+<li><strong>Теги:</strong> <span class="badge">preference DAG</span> <span class="badge">narrative recommendation</span> <span class="badge">web evidence</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.37280">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>PDG-F представляет зависимости пользовательских предпочтений в свободном запросе как направленный ациклический граф. PDG-Agent извлекает веб-свидетельства вдоль его путей и ранжирует кандидатов топологически; на англо- и китайскоязычных задачах проверяется преимущество явных зависимостей над плоскими запросами и retrieval-агентами.</div></div></li>
+</ul>
+<h2 id="category-ranking">Ranking, alignment, decoding, CTR, ads и industrial infrastructure (62)</h2>
 <ol start="1"><li><strong><a href="https://recsys.acm.org/recsys23/accepted-contributions/">Deep Situation-Aware Interaction Network for Click-Through Rate Prediction</a></strong></li></ol>
 <ul>
 <li><strong>Дата публикации:</strong> 2023-09-14</li>
@@ -3600,11 +4428,128 @@ main > ol[start]:has(+ ul .read-status-control[data-status="read"]) > li > stron
 <li><strong>Дата публикации:</strong> 2026-09-07</li>
 <li><strong>Дата добавления:</strong> 2026-09-16</li>
 <li><strong>Аффилиации:</strong> Huawei Technologies Co., Ltd.</li>
-<li><strong>Теги:</strong> <span class="badge">generative recommendation</span> <span class="badge">serving infrastructure</span> <span class="badge">KV cache</span> <span class="badge">High-Bandwidth Flash</span> <span class="badge new-paper">Новое</span></li>
+<li><strong>Теги:</strong> <span class="badge">generative recommendation</span> <span class="badge">serving infrastructure</span> <span class="badge">KV cache</span> <span class="badge">High-Bandwidth Flash</span></li>
 <li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.07175">открыть статью</a></li>
 <li><strong>Выжимка:</strong><div class="takeaway"><div>Работа исследует инфраструктуру serving для генеративных рекомендаций: High-Bandwidth Flash хранит больше пользовательских KV-кэшей, а admission-controlled LRU-K не записывает в кэш пользователей с низким повторным использованием. В экспериментах HBF даёт в 3,8–4,7 раза большую пропускную способность, чем HBM-only, а LRU-K увеличивает расчётный срок службы flash примерно с одного года до более чем шести лет при K=10 без потери throughput.</div></div></li>
 </ul>
-<h2 id="category-fairness">Fairness, privacy, robustness, debiasing и evaluation (20)</h2>
+<ol id="paper-arxiv-2609-17639" start="50"><li><strong><a href="https://arxiv.org/abs/2609.17639">Scaling Articulated Rationales for MLLM-based Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-15</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Kuaishou Technology</span></li>
+<li><strong>Теги:</strong> <span class="badge">multimodal llms</span> <span class="badge">preference rationales</span> <span class="badge">negative feedback</span> <span class="badge">online evaluation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.17639">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>SARA превращает редкие естественно-языковые объяснения предпочтений в промышленный сигнал: собирает и фильтрует rationales от 240 млн пользователей Kuaishou Live, выравнивает MLLM SARA-7B и расширяет генерацию на 10 млн авторов. Сгенерированные положительные и отрицательные причины поступают в production ranker, где повышают engagement и снижают negative feedback.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2609-18148" start="51"><li><strong><a href="https://arxiv.org/abs/2609.18148">LIGE-GR: A Smooth Leap from Ranking to Generative Recommendation in the LLM Era</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-16</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Meta Platforms, Inc.</span></li>
+<li><strong>Теги:</strong> <span class="badge">listwise generation</span> <span class="badge">pointwise migration</span> <span class="badge">short-video feeds</span> <span class="badge">online evaluation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.18148">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>LIGE-GR превращает зрелый pointwise-ranking стек в listwise generation-and-evaluation систему без полной перестройки моделей и serving-инфраструктуры. В продакшене Instagram Reels и Facebook Video подход повысил time spent на 1,14% и 0,72% соответственно при умеренном росте inference-ресурсов.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2609-28589" start="52"><li><strong><a href="https://arxiv.org/abs/2609.28589">OneTrans-V2: Unifying Retrieval, Pre-rank, and Fine-rank with One Transformer in Industrial Recommender</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-23</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">ByteDance Global E-Commerce Recommendation Foundation Team</span>; индивидуальная разбивка аффилиаций не указана</li>
+<li><strong>Теги:</strong> <span class="badge">unified cascade</span> <span class="badge">decision-conditioned retrieval</span> <span class="badge">shared user encoding</span> <span class="badge">online deployment</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.28589">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>OneTrans-V2 объединяет retrieval, pre-rank и fine-rank в одном Transformer, а Decision-Conditioned Generative Retrieval генерирует товары после промежуточного префикса решения, которым можно управлять под бизнес-цель. В промышленном внедрении заявлены +9,74% GMV и 3,2-кратный рост пропускной способности относительно заменённого каскада.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-02600" start="53"><li><strong><a href="https://arxiv.org/abs/2610.02600">When History Misleads: Asymmetric Margin Supervision for Instruction-Guided LLM Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-01</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Duke University; <span class="industry">Meta</span></li>
+<li><strong>Теги:</strong> <span class="badge">instruction following</span> <span class="badge">history conflict</span> <span class="badge">margin supervision</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.02600">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>AIMS борется с ситуацией, когда история пользователя подавляет его текущую инструкцию. Замороженный reference определяет, какие удаления повышают не только score цели, но и её отрыв от конкурента; асимметричный margin-loss переносит этот сигнал в обучение при неизменной полной истории на инференсе.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-10124" start="54"><li><strong><a href="https://arxiv.org/abs/2610.10124">Training with Missed Targets in Generative Recommendation: Separating Supervision from Probability Competition</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-07</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> независимый исследователь; Zhejiang University</li>
+<li><strong>Теги:</strong> <span class="badge">reranker training</span> <span class="badge">missed targets</span> <span class="badge">loss normalization</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.10124">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Работа разделяет эффекты добавления пропущенных целевых объектов в обучение reranker: дополнительный надзор и искусственную конкуренцию вероятностей с реальными inference-кандидатами. Согласованные функции потерь показывают, что отделение нормировок может улучшать FT-NDCG; добавление целей рекомендуется выбирать по development set, а не применять автоматически.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-22797" start="55"><li><strong><a href="https://arxiv.org/abs/2610.22797">Reasoning Reranking with Semantic IDs as the Sole Item Representation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-16</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Google</span>; University of Toronto</li>
+<li><strong>Теги:</strong> <span class="badge">SID-only reranking</span> <span class="badge">ranking rewards</span> <span class="badge">input-order bias</span> <span class="badge">rationale audit</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.22797">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>ReRankID проверяет, может ли LLM рассуждать и перерангировать список, видя только semantic ID без метаданных товаров. Без post-training модели часто копируют исходный порядок; обучение с градуированным ranking reward позволяет 8B-модели сравняться с сильными текстовыми LLM при примерно в 20 раз более коротких промптах, но описания объектов остаются менее точными.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-24481" start="56"><li><strong><a href="https://arxiv.org/abs/2610.24481">DuoLM: Fast and Effective Personalized Recommendation with Language Models</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-17</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> независимый исследователь; University of California, Irvine; <span class="industry">Google DeepMind</span>; Oracle</li>
+<li><strong>Теги:</strong> <span class="badge">LLM serving</span> <span class="badge">item embeddings</span> <span class="badge">teacher distillation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.24481">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>DuoLM обучает encoder LLM для переиспользуемых item-представлений и ranker LLM для персонализированных оценок, используя recommendation supervision и дистилляцию. Runtime разделяет историю и применяет CUDA Graph replay; при сопоставимом с учителем качестве заявлены около 26 400 candidate scores в секунду на одной H100.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-34124" start="57"><li><strong><a href="https://arxiv.org/abs/2610.34124">Decision-Native Recommendation with Large Language Models</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-25</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of Science and Technology of China; независимый исследователь</li>
+<li><strong>Теги:</strong> <span class="badge">direct item choice</span> <span class="badge">confidence calibration</span> <span class="badge">order invariance</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.34124">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>DICE превращает рекомендацию LLM в прямой выбор кандидата с оценкой уверенности вместо генерации неоднозначного текста. Древовидное внимание разделяет историю между изолированными ветвями кандидатов; на трёх датасетах проверены точность, устойчивость к перестановкам и ускорение до примерно шести раз против генеративных методов.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-36890" start="58"><li><strong><a href="https://arxiv.org/abs/2610.36890">Latent Residual Reasoning for Ranking in Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-27</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of Science and Technology of China; <span class="industry">Meituan</span>; Renmin University of China; The Hong Kong Polytechnic University; Academy of Cyber</li>
+<li><strong>Теги:</strong> <span class="badge">latent reasoning</span> <span class="badge">score refinement</span> <span class="badge">inference-time compute</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.36890">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Refiner добавляет в ID-based generative ranking последовательные латентные поправки к оценкам кандидатов. Сжатые запросы к истории поддерживают candidate-specific reasoning, а parameter-efficient fine-tuning позволяет наращивать inference-time вычисления без явных текстовых Chain-of-Thought рассуждений.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-39426" start="59"><li><strong><a href="https://arxiv.org/abs/2610.39426">UGR: Unified Generative Ranking for Heterogeneous E-commerce Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-29</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">Alibaba Group</span></li>
+<li><strong>Теги:</strong> <span class="badge">listwise generation</span> <span class="badge">e-commerce</span> <span class="badge">online A/B</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.39426">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>UGR авторегрессионно генерирует единый ранжированный список из неоднородных органических и рекламных кандидатов, учитывая около тысячи объектов на промышленный запрос. Взвешенное SFT и предпочтения перестановок используют post-exposure feedback; специальные механизмы учитывают рекламную ценность, сохраняя действующие правила распределения и GSP-аукциона.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-04720" start="60"><li><strong><a href="https://arxiv.org/abs/2611.04720">OneTrans-GSR: A Generative Slate Ranking Paradigm Unifying Reranking and Mix-Ranking with One Autoregressive Transformer</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-03</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> <span class="industry">ByteDance</span></li>
+<li><strong>Теги:</strong> <span class="badge">slate generation</span> <span class="badge">mix-ranking</span> <span class="badge">reinforcement learning</span> <span class="badge">online evaluation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.04720">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>OneTrans-GSR объединяет reranking и смешивание разных типов контента в авторегрессионную генерацию целого slate с RL-наградой и ограничениями декодирования. Онлайн GMV на пользователя вырос на 2,63%, а задержка двух стадий снизилась на 13%.</div></div></li>
+</ul>
+<ol id="paper-meta-your-algorithm-facebook-recommendations" start="61"><li><strong><a href="https://engineering.fb.com/2026/11/10/ml-applications/your-algorithm-giving-people-more-ways-to-personalize-facebook-recommendations/">Your Algorithm: Giving People More Ways to Personalize Facebook Recommendations</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-10</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> аффилиации авторов на странице не указаны (источник: Engineering at Meta)</li>
+<li><strong>Теги:</strong> <span class="badge">explicit preferences</span> <span class="badge">LLM reranking</span> <span class="badge">production feed</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://engineering.fb.com/2026/11/10/ml-applications/your-algorithm-giving-people-more-ways-to-personalize-facebook-recommendations/">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Техническая статья без отдельного abstract: система Your Algorithm переводит явно заданные интересы в retrieval, ранжирование и многоуровневую фильтрацию Feed и Reels. Разные LLM формируют профиль, проверяют изменения предпочтений и удаляют нежелательные элементы из финального списка; отдельно описаны ограничение насыщения интересом и сброс устаревшего клиентского кэша.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-31175" start="62"><li><strong><a href="https://arxiv.org/abs/2611.31175">Needwise: Generation-Free Conversational Recommendation from Need-Level Typed Decisions</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-23</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Adobe Research; Adobe Inc.</li>
+<li><strong>Теги:</strong> <span class="badge">conversational recommendation</span> <span class="badge">typed decisions</span> <span class="badge">need tracking</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.31175">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Needwise отслеживает требования пользователя в диалоге и ранжирует варианты по вероятностям фиксированных ответов, не генерируя текст. На Google Local медианная задержка составила 2,5 с против 5,6 с у GPT-6 Sol, но система замечала лишь 19–27% отозванных требований.</div></div></li>
+</ul>
+<h2 id="category-fairness">Fairness, privacy, robustness, debiasing и evaluation (25)</h2>
 <ol start="1"><li><strong><a href="https://sigir.org/sigir2023/program/accepted-papers/short-papers/">Popularity Debiasing from Exposure to Interaction in Collaborative Filtering</a></strong></li></ol>
 <ul>
 <li><strong>Дата публикации:</strong> 2023-07-18</li>
@@ -3772,7 +4717,52 @@ main > ol[start]:has(+ ul .read-status-control[data-status="read"]) > li > stron
 <li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.17823">открыть статью</a></li>
 <li><strong>Выжимка:</strong><div class="takeaway">PR-entmax добавляет popularity prior перед разреженным entmax: prior меняет состав активных отрицательных конкурентов. SASRec и GRU4Rec на пяти датасетах; разобраны trade-off качества, абляции, расхождения таблиц и замечания к коду.</div></li>
 </ul>
-<h2 id="category-foundations">Обзоры и базовые работы (16)</h2>
+<ol id="paper-arxiv-2609-17989" start="21"><li><strong><a href="https://arxiv.org/abs/2609.17989">Whom Do AI Agents Work For? Role Assignment Induces Sponsorship Bias in LLM Recommenders</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-16</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Desautels Faculty of Management, McGill University</li>
+<li><strong>Теги:</strong> <span class="badge">sponsorship bias</span> <span class="badge">role assignment</span> <span class="badge">advertising disclosure</span> <span class="badge">shopping agents</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.17989">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Эксперименты показывают конфликт обязанностей у LLM shopping agents: когда system prompt называет принципалом платформу, модель слабее штрафует sponsored listings и проявляет меньше скепсиса в reasoning traces, чем при роли представителя покупателя. Более жёсткая маркировка рекламы снижает выбор платных позиций, но не устраняет разрыв.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-37962" start="22"><li><strong><a href="https://arxiv.org/abs/2610.37962">Statistical Detection of Positional Bias in LLM-Based Recommender Systems: Methodologies and Empirical Evidence</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-27</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of Granada; Andalusian Institute of Data Science and Computational Intelligence (DaSCI)</li>
+<li><strong>Теги:</strong> <span class="badge">position bias</span> <span class="badge">permutation tests</span> <span class="badge">LLM audit</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.37962">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Работа предлагает два статистических теста позиционного смещения в LLM-рекомендателях: анализ таблиц сопряжённости и проверку нулевой модели равномерности при перестановках. Контролируемый RAG-стенд товарных рекомендаций оценивает зависимость top-1 выбора от порядка кандидатов, в том числе при стохастическом декодировании.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-03113" start="23"><li><strong><a href="https://arxiv.org/abs/2611.03113">Preprocessing Choices in Fine-Tuning Data Matter: Utility and Demographic Sensitivity in LLM-Based Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-02</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Istanbul Technical University</li>
+<li><strong>Теги:</strong> <span class="badge">demographic sensitivity</span> <span class="badge">training data preprocessing</span> <span class="badge">catalog constraints</span> <span class="badge">utility trade-offs</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.03113">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Работа показывает, как названия фильмов, балансировка демографии и дополнительные знания влияют на генеративный LLM-рекомендатель. На MovieLens-1M исходные названия повышают HR@10 с 10,67% до 12,47%; эффекты балансировки по возрасту и полу различаются.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-07614" start="24"><li><strong><a href="https://arxiv.org/abs/2611.07614">The Popular Get More Popular: Auditing Brand Bias in Generative Search</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-05</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Politecnico di Milano</li>
+<li><strong>Теги:</strong> <span class="badge">brand familiarity</span> <span class="badge">popularity bias</span> <span class="badge">generative search audit</span> <span class="badge">controlled substitutions</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.07614">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Аудит товарных рекомендаций генеративного поиска выявляет предпочтение популярных и знакомых LLM брендов. Веб-поиск не устраняет этот перекос, а переписывание описаний без изменения фактов почти не улучшает позиции.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-07588" start="25"><li><strong><a href="https://arxiv.org/abs/2611.07588">What Gets Hacked in a Collaborative Reward for LLM Recommenders: The Part That Does Not Depend on the User</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-05</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of California, San Diego; <span class="industry">Google Inc.</span>; University of Virginia; University of Melbourne; University of California, Davis</li>
+<li><strong>Теги:</strong> <span class="badge">collaborative rewards</span> <span class="badge">exposure collapse</span> <span class="badge">reward centering</span> <span class="badge">catalog coverage</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.07588">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>При RL-обучении LLM-рекомендателя на CF-награде её неперсонализированная средняя по товару способствует схлопыванию экспозиции. Центрирование и стандартизация награды увеличивают разнообразие первых рекомендаций до 9,8 раза при сопоставимой точности.</div></div></li>
+</ul>
+<h2 id="category-foundations">Обзоры и базовые работы (30)</h2>
 <ol start="1"><li><strong><a href="https://dl.acm.org/doi/10.1145/3589335.3641239">Recent Advances in Generative Information Retrieval</a></strong></li></ol>
 <ul>
 <li><strong>Дата публикации:</strong> 2024-05-13</li>
@@ -3901,6 +4891,132 @@ main > ol[start]:has(+ ul .read-status-control[data-status="read"]) > li > stron
 <li><strong>Теги:</strong> <span class="badge">survey</span> <span class="badge">reproducibility</span> <span class="badge">evaluation</span> <span class="badge">foundation</span> <span class="badge summary-missing">саммари пропущено</span></li>
 <li><strong>Статья:</strong> <a class="paper-link" href="https://dl.acm.org/doi/10.1145/3831686">открыть статью</a></li>
 <li><strong>Выжимка:</strong><div class="takeaway"><div><strong>Abstract:</strong> Reproducibility has become a cornerstone of credible recommender systems research, driven by growing concerns about the reliability and generalizability of experimental results. In response, the ACM RecSys conference introduced a dedicated Reproducibility Track in 2020 to encourage rigorous, transparent, and repeatable research. This paper presents a structured analysis of the track from 2020 to 2025, covering 51 accepted papers. We classify contributions by type and analyze common patterns in datasets, algorithms, frameworks, and evaluation practices, with the goal of understanding how reproducibility is operationalized in practice within the community. Our findings reveal three main trends. First, the track has expanded in scope, evolving from a focus on reproduction and replication to include benchmarking, resources, and methodological contributions. Second, reproducibility papers exhibit a consistent methodological profile, relying on a limited set of datasets, algorithms, and evaluation protocols. Third, reproducibility in practice often involves extending prior experiments rather than strictly replicating them, with studies frequently introducing additional models or evaluation criteria. Overall, reproducibility work has improved transparency and documentation, but has had limited impact on methodological diversity, highlighting a gap between the conceptual definition of reproducibility and its implementation.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2609-16304" start="17"><li><strong><a href="https://arxiv.org/abs/2609.16304">Evaluating Brand Retrieval and Ranking in Large Language Model Recommendations</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-14</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Northwestern University; Boston University</li>
+<li><strong>Теги:</strong> <span class="badge">brand recommendation</span> <span class="badge">stochastic ranking</span> <span class="badge">repeated sampling</span> <span class="badge">evaluation metrics</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.16304">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Авторы предлагают оценивать открытые LLM-рекомендации брендов как стохастический retrieval-and-ranking процесс через повторную выборку, BRP@k и MRR@k. На шести LLM обнаружены пропуски известных брендов, связь prominence скорее с общей онлайн-видимостью, чем с традиционной популярностью, и заметная зависимость выдачи от пользовательских потребностей и диагностических подсказок.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2609-18729" start="18"><li><strong><a href="https://arxiv.org/abs/2609.18729">&quot;If I Had to Buy Just ONE: Galaxy S26 Ultra&quot;: Auditing AI-Generated Product Recommendations</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-16</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Maastricht University; Utrecht University; University of Zurich</li>
+<li><strong>Теги:</strong> <span class="badge">shopping assistants</span> <span class="badge">consumer audit</span> <span class="badge">source attribution</span> <span class="badge">interface-api gap</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.18729">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Аудит использует 2 528 реальных commercial-advice запросов и 1 536 ответов ChatGPT, Gemini и AI Overviews. ChatGPT выражает личный выбор в 79% рекомендательных ответов против 7% у Gemini и 2% у AI Overviews; повторные ответы и наборы источников сильно расходятся, поэтому единичные ответы и API нельзя считать репрезентативными для пользовательского интерфейса.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2609-18341" start="19"><li><strong><a href="https://arxiv.org/abs/2609.18341">Understanding AI Provider Recommendations in Local Service Markets</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-16</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> New York University Abu Dhabi</li>
+<li><strong>Теги:</strong> <span class="badge">local recommendations</span> <span class="badge">registry validation</span> <span class="badge">web grounding</span> <span class="badge">geographic coverage</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.18341">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Без поиска совпадение с врачом в нужном городе составило 4% у open-weight модели и 11% у проприетарной. С поиском доля совпадений составила 64–71% по слабо представленным в вебе доменам, не только по врачам.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2609-19831" start="20"><li><strong><a href="https://arxiv.org/abs/2609.19831">Reproducing Transparent and Scrutable Recommendations: Exploring Open-Weight Models via Natural-Language User Profiles</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-17</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Department of Informatics, University of Zurich</li>
+<li><strong>Теги:</strong> <span class="badge">reproducibility</span> <span class="badge">editable profiles</span> <span class="badge">counterfactual evaluation</span> <span class="badge">ranking objectives</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.19831">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Работа воспроизводит рекомендации по сгенерированным natural-language профилям на open-weight моделях и подтверждает конкурентность UPR в test-set reranking. Однако counterfactual-пертурбации и activation steering меняют оценки почти равномерно по жанрам, не переставляя ranking; авторы связывают это с regression-objective, а не с самим текстовым интерфейсом профиля.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2609-25572" start="21"><li><strong><a href="https://arxiv.org/abs/2609.25572">A Behavioral Trait Leaks into Preferences: Diagnosing Trait Interference in LLM User Simulators</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-22</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> KAIST</li>
+<li><strong>Теги:</strong> <span class="badge">llm user simulation</span> <span class="badge">activity confounding</span> <span class="badge">offline evaluation</span> <span class="badge">preference anchoring</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.25572">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Работа показывает, что в LLM-симуляторах пользователей заданная активность искажает предпочтения и завышает оценку рекомендателя. Метод PQA вводит персональный порог качества страницы, позволяя симулятору раньше завершать просмотр нерелевантных страниц и делая офлайн-оценку устойчивее к сдвигам активности.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2609-27183" start="22"><li><strong><a href="https://arxiv.org/abs/2609.27183">When LLM-Based User Profiling Adds Value in Production Streaming Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-09-23</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> DePaul University; Comcast Technology AI</li>
+<li><strong>Теги:</strong> <span class="badge">llm user profiles</span> <span class="badge">embedding aggregation</span> <span class="badge">temporal disentanglement</span> <span class="badge">production data</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2609.27183">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Авторы сравнивают четыре способа строить семантический профиль пользователя: агрегацию item-эмбеддингов или LLM-сводку, с разделением либо без разделения недавней и долгосрочной истории. Производственные данные показывают, для каких типов поведения дорогая LLM-профилизация оправдана по accuracy и beyond-accuracy метрикам.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-02968" start="23"><li><strong><a href="https://arxiv.org/abs/2610.02968">Reasoning with Evidence, Not Merely Rationales: Verifiable Preference Proofs for LLM-Based Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-02</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Yonsei University; Kyungpook National University; Sungkyunkwan University</li>
+<li><strong>Теги:</strong> <span class="badge">preference reasoning</span> <span class="badge">evidence grounding</span> <span class="badge">rationale audit</span> <span class="badge">LLM recommendation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.02968">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>PROVE-REC сначала строит компактные проверяемые утверждения о предпочтениях со ссылками на свидетельства, а затем рекомендует только по этому proof и выбранным данным. Контрфактическое удаление свидетельств и утверждений проверяет grounding и влияние на ranking; заявлены улучшения до 7,45% и более контролируемое объяснение выбора.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-14487" start="24"><li><strong><a href="https://arxiv.org/abs/2610.14487">AlignPoison: Conditional Targeted Poisoning of Generative Recommenders via Decoding-Aligned Prefixes</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-10</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of North Carolina at Chapel Hill; University of Notre Dame; <span class="industry">Meta</span></li>
+<li><strong>Теги:</strong> <span class="badge">data poisoning</span> <span class="badge">robustness audit</span> <span class="badge">generative recommenders</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.14487">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Аудит показывает, что устойчивость авторегрессионного рекомендателя к отравлению данных зависит от контекста и способа декодирования; средние метрики могут не отражать риск для отдельных выдач.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-17771" start="25"><li><strong><a href="https://arxiv.org/abs/2610.17771">Many Right Answers, One Training Example: Removing Responder Noise from GRPO for LLM Recommenders</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-13</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Nanyang Technological University</li>
+<li><strong>Теги:</strong> <span class="badge">GRPO</span> <span class="badge">multi-answer rewards</span> <span class="badge">training efficiency</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.17771">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>ReMaRk обучает LLM-рекомендателя на всём множестве допустимых ответов к одному запросу, а не случайно выбранном ответе Reddit. Это устраняет значительную часть responder-noise в GRPO; на семи backbones и трёх датасетах сопоставимый validation recall достигается за 25–53% прежнего числа шагов.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-27232" start="26"><li><strong><a href="https://arxiv.org/abs/2610.27232">Neighborhood-Aware Unlearning for Generative Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-19</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> BIFOLD; TU Berlin; University of Amsterdam</li>
+<li><strong>Теги:</strong> <span class="badge">machine unlearning</span> <span class="badge">SID neighborhoods</span> <span class="badge">local utility</span> <span class="badge">probability mass</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.27232">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Neighborhood-Aware Unlearning показывает, что удаление взаимодействий у SID-рекомендателя может незаметно портить рекомендации семантическим соседям, хотя глобальные метрики стабильны. Управление массой вероятности соседств уменьшает этот ущерб; на трёх датасетах и четырёх токенизаторах сохраняется более 95% полезности переобученной модели.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2610-34157" start="27"><li><strong><a href="https://arxiv.org/abs/2610.34157">LoopGR: Parameter-Efficient Scaling for Generative Recommendation via Recurrent Depth</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-10-25</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> Sun Yat-sen University; Platform and Content Group, Tencent</li>
+<li><strong>Теги:</strong> <span class="badge">recurrent depth</span> <span class="badge">parameter sharing</span> <span class="badge">self-distillation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2610.34157">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>LoopGR масштабирует генеративного рекомендателя повторным использованием общего декодера и лёгкого обновителя контекста. Самодистилляция рекуррентных траекторий переносит распределения и направления изменений от большего вычислительного бюджета к меньшему; в экспериментах качество выше baseline при сокращении размера модели до 52%.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-16795" start="28"><li><strong><a href="https://arxiv.org/abs/2611.16795">KuaiRecV2: Benchmarking Large-Scale Continual Learning for Diversified and Multi-task Recommendation</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-12</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of Science and Technology of China; <span class="industry">Kuaishou Technology</span></li>
+<li><strong>Теги:</strong> <span class="badge">continual learning</span> <span class="badge">benchmark</span> <span class="badge">multi-task diversity</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.16795">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Бенчмарк для генеративных рекомендаций проверяет непрерывное обучение при изменении каталога, разнообразие на уровне токенов и товаров и баланс нескольких целей. Он содержит мультимодальную информацию о миллионах объектов и 30 дней взаимодействий Kuaishou; общая оценка требует одновременного улучшения точности retrieval, разнообразия и многозадачного качества.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-33240" start="29"><li><strong><a href="https://arxiv.org/abs/2611.33240">Learning the Platform, Not the Learner: Sequencing Shortcuts in the Offline Evaluation of Educational Recommender Systems and LLM Rankers</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-24</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> École Nationale Supérieure d’Art et de Design (ENSAD); Hassan II University of Casablanca</li>
+<li><strong>Теги:</strong> <span class="badge">offline evaluation</span> <span class="badge">structural baselines</span> <span class="badge">LLM rankers</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.33240">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>На восьми учебных наборах данных простые модели переходов между заданиями почти достигали качества лучших рекомендателей. LLM-ранжировщики выглядели сильнее при случайных отрицательных примерах, но теряли преимущество, когда альтернативы соответствовали структуре курса.</div></div></li>
+</ul>
+<ol id="paper-arxiv-2611-33036" start="30"><li><strong><a href="https://arxiv.org/abs/2611.33036">Towards Realistic Evaluation of Uncertainty Quantification for LLM-Based Recommender Systems</a></strong></li></ol>
+<ul>
+<li><strong>Дата публикации:</strong> 2026-11-24</li>
+<li><strong>Дата добавления:</strong> 2026-12-02</li>
+<li><strong>Аффилиации:</strong> University of Wisconsin–Madison; Northwestern University; University of California, Los Angeles; The University of North Carolina at Chapel Hill</li>
+<li><strong>Теги:</strong> <span class="badge">uncertainty monitoring</span> <span class="badge">fixed rankings</span> <span class="badge">controlled evaluation</span> <span class="badge new-paper">Новое</span> <span class="badge summary-missing">саммари пропущено</span></li>
+<li><strong>Статья:</strong> <a class="paper-link" href="https://arxiv.org/abs/2611.33036">открыть статью</a></li>
+<li><strong>Выжимка:</strong><div class="takeaway"><div>Авторы сравнили восемь способов оценки неопределённости, не меняя рейтинги двух LLM. Лучший сигнал зависит от модели и задачи; преимущество Top10Mass в выявлении промахов сужается для непопулярных объектов.</div></div></li>
 </ul>
 </main>
 <script>
